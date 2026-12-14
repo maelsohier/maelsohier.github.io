@@ -99,7 +99,7 @@ header{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .seg button.sw[aria-pressed=true]{border-color:var(--bg);background:var(--c);box-shadow:0 0 0 1.5px var(--fg)}
 .lk{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .lk:hover,.lk:focus-visible{background-size:100% 1px}
-.btn{transition:transform .35s cubic-bezier(.22,1,.36,1)} /* pas de transition sur opacity : elle bloquait l'apparition GSAP (bouton resté invisible) */.btn:hover{opacity:.85}
+.btn{transition:background-color .3s} /* pas de transition sur opacity/transform : GSAP anime l'entrée du bouton, une transition CSS la bloquait (bouton invisible puis décalé de 18 px) */.btn:hover{background-color:color-mix(in srgb,var(--acc) 84%,var(--bg))}
 .b h2{transition:color .4s}.b:hover h2{color:var(--acc)}
 .b>.m:first-child{transition:color .5s}.b.on>.m:first-child{color:var(--acc)}
 .ln{display:block;overflow:hidden;padding:.12em 0 .05em;margin:-.12em 0 -.05em}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-palette="bordeaux" data-theme="light">
+<html lang="fr" data-palette="bordeaux" data-theme="dark">
 <head>
 <!--
   PORTFOLIO MAËL SOHIER — fichier unique, fonctionne en double-clic (aucun serveur requis).
@@ -15,7 +15,9 @@
 <title>Maël Sohier — Portfolio</title>
 <meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Le trail s’ouvre sur une page à part, en vert, où une trace se dessine au fil du défilement. Trois palettes, clair et sombre. Maquette provisoire.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating")})();</script>
+<script>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating");
+/* thème et palette mémorisés appliqués avant le premier affichage (pas de flash) ; sombre par défaut */
+[["theme",/^(light|dark)$/],["palette",/^(mono|bleu|bordeaux)$/]].forEach(function(k){try{var v=localStorage.getItem("ms-"+k[0]);if(k[1].test(v))h.setAttribute("data-"+k[0],v)}catch(e){}})})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 [data-palette=mono][data-theme=light]{--bg:#fff;--fg:#0e0e0e;--mut:#6b6b6b;--line:#e6e6e6;--acc:#0e0e0e;--on:#fff}
@@ -266,6 +268,9 @@ header{background:color-mix(in srgb,var(--bg) 95%,transparent)}
 .cl a[target]::after{content:"↗";color:var(--mut);transition:color .3s}
 .cl a[href]:hover,.cl a[href]:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--on)}.cl a[href]:hover::after{color:var(--on)}
 .cl a:not([href]){opacity:.55;cursor:help}
+/* ===== Immersif (déc. 2026) ===== */
+/* A. sombre par défaut : barres de défilement et contrôles du navigateur suivent le thème */
+[data-theme=dark]{color-scheme:dark}[data-theme=light]{color-scheme:light}
 </style>
 </head>
 <body>
@@ -460,9 +465,9 @@ addEventListener('scroll',function(){dirty=1},{passive:true});
 addEventListener('resize',size);
 addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;dirty=1},{passive:true});
 document.addEventListener('pointerleave',function(){px=py=-999;dirty=1});
-/* choix mémorisés (localStorage) ; sinon palette par défaut et thème du système */
+/* choix mémorisés (localStorage) ; sinon palette par défaut et thème sombre (site pensé d'abord dans le noir) */
 set('palette',recall('palette',['mono','bleu','bordeaux'])||R.getAttribute('data-palette'));
-set('theme',recall('theme',['light','dark'])||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+set('theme',recall('theme',['light','dark'])||'dark');
 var sv=null,lh=location.hash;
 function jump(y){if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})}
 var home=document.getElementById('home'),tv=document.getElementById('trailv'),pal=document.getElementById('pal'),trr=document.getElementById('tr'),inT=false,cur,ok=0,gp,ep,hd,L,cp=[],CPS=[.2,.5,.82];

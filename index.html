@@ -245,6 +245,13 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:760px){.rw>span.m:last-of-type{text-align:left}}
 /* 7. plus aucun texte sous 12 px (boutons clair/sombre, cadres photo, repères trail) */
 .seg button,.fi span,.cpt{font-size:12px}
+/* 9. page trail en clair : petits textes au contraste AA (4,5:1). La trace et le relief gardent le jade #008f5d ; seuls les petits textes prennent un jade plus profond. */
+[data-palette=trail][data-theme=light]{--acct:#007a50;--mutt:#4f6e64}
+#tp,.tf b,.cpt b{color:var(--acct,var(--acc))}
+.seg button[aria-pressed=true],.logo i{background:var(--acct,var(--acc));border-color:var(--acct,var(--acc))}
+nav a.cta{color:var(--acct,var(--acc));border-color:var(--acct,var(--acc))}nav a.cta:hover{background:var(--acct,var(--acc));color:var(--on)}
+.seg button,:is(#trailv,#t3lab) .m,.cpt{color:var(--mutt,var(--mut))}
+.seg button[aria-pressed=true]{color:var(--on)}
 </style>
 </head>
 <body>
@@ -373,7 +380,7 @@ html.lenis,html.lenis body{height:auto}
 <!-- EDIT:trail-page — description, 3 repères [course]/[sortie]/[objectif], et le tracé (attribut d de <path id="gp"> et du tracé pointillé) -->
 <div id="trailv" hidden>
 <div class="tr" id="tr"><div class="tst">
-<div class="tb m w"><a class="lk" id="tback" href="#accueil">← retour au portfolio</a><span>~/portfolio &gt; ./trail · <b id="tp" style="color:var(--acc)">0 %</b></span></div>
+<div class="tb m w"><a class="lk" id="tback" href="#accueil">← retour au portfolio</a><span>~/portfolio &gt; ./trail · <b id="tp">0 %</b></span></div>
 <div class="tmap w">
 <svg viewBox="0 0 1000 625" aria-hidden="true"><g id="cts"></g>
 <path class="gh" d="M60 560C200 520 220 420 340 440S520 560 600 440S640 260 520 230S330 190 400 110S720 60 800 140S900 250 940 90"/>

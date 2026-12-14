@@ -300,6 +300,8 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 @media (max-width:760px){.stg .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:14px;padding:calc(env(safe-area-inset-top,0px) + 106px) 0 18px}
 .stg .pl{grid-row:2;align-self:start}.pz{height:clamp(116px,calc(100svh - 520px),30svh)}.pz pre{font-size:min(calc(80cqi/(var(--cw)*.6)),calc(clamp(92px,calc(100svh - 550px),24svh)/(var(--ch)*1.25)))}
 .stg .rw{grid-template-columns:44px minmax(0,1fr)}.stg .rw{padding:clamp(2px,calc(2.4svh - 12px),12px) 0}.stg .rw h2{font-size:min(13vw,calc(21svh/var(--n)))}.stg .rw p{line-height:1.45}.stg .rw.on p{margin-top:6px}}
+/* le terrain se creuse autour des textes : ces blocs prennent la largeur du texte, pas de la page */
+.sx h2,.sx p{width:fit-content}
 </style>
 </head>
 <body>
@@ -455,7 +457,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 (function(){
 var R=document.documentElement,cv=document.getElementById('f'),cx=cv.getContext('2d'),
 W,H,CW,CH,cols,rows,col={},px=-999,py=-999,lx=-999,ly=-999,dirty=1,last=0,
-rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q'));
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q,.sh>div,#projets .m,#projets h2,#projets p,#rv,.ab>p.m,.kv,#contact>p,#contact>h2'));
 function hs(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
 function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
 return hs(xi,yi)*(1-u)*(1-v)+hs(xi+1,yi)*u*(1-v)+hs(xi,yi+1)*(1-u)*v+hs(xi+1,yi+1)*u*v}
@@ -468,7 +470,8 @@ cx.setTransform(d,0,0,d,0,0);cx.font='11px "JetBrains Mono",ui-monospace,Menlo,m
 function cols_(){var s=getComputedStyle(R);col.fg=s.getPropertyValue('--fg').trim();col.acc=s.getPropertyValue('--acc').trim();dirty=1}
 function draw(t){
 cx.clearRect(0,0,W,H);
-var rc=qs.map(function(e){var r=e.getBoundingClientRect();return[r.left-CW,r.top-CH,r.right+CW,r.bottom+CH]});
+/* zones creusées : seulement celles visibles à l'écran */
+var rc=qs.map(function(e){var r=e.getBoundingClientRect();return[r.left-CW,r.top-CH,r.right+CW,r.bottom+CH,r.height]}).filter(function(q){return q[4]&&q[3]>0&&q[1]<H});
 var sy=scrollY*.4,tt=rm?0:t*.00002;
 if(px<-900){lx=px;ly=py}else{lx+=(px-lx)*.15;ly+=(py-ly)*.15;if(Math.abs(px-lx)+Math.abs(py-ly)>2)dirty=1}
 for(var r=0;r<rows;r++){var y=r*CH;

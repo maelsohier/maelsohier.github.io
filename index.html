@@ -279,6 +279,27 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 /* C. portrait vivant : le canvas remplace le masque CSS (même image, mêmes couleurs) seulement quand il est prêt */
 .pimg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .portrait .pimg.live{background:none;-webkit-mask:none;mask:none}
+/* D. projets en scène : liste à gauche, dessin du projet actif à droite, fixés pendant le défilement */
+.pl{display:none}
+.stg .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,5vw,80px);padding:calc(env(safe-area-inset-top,0px) + 92px) 0 40px}
+.stg{height:calc(100vh + var(--n,3)*80vh);height:calc(100svh + var(--n,3)*80svh)}
+.stg .pin>.m{grid-column:1/-1;max-width:none}
+.stg .ix{margin:0;align-self:center}
+.stg .rw{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0;padding:clamp(8px,1.6svh,18px) 0;border-color:transparent;cursor:pointer}
+.stg .rw:hover{padding-left:0}.stg .rw:last-child{border-bottom-color:transparent}
+.stg .rw h2{margin:0;font-size:min(7vw,104px,calc(44svh/var(--n)));color:var(--fg);opacity:.2;transform-origin:0 60%;transition:opacity .5s,color .5s}
+.stg .rw:hover h2{opacity:.45;color:var(--fg)}.stg .rw.on h2{opacity:1;color:var(--acc)}
+.stg .rw p{max-height:0;margin:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s,margin .6s var(--ease)}
+.stg .rw.on p{max-height:6em;margin-top:10px;opacity:1;color:var(--fg)}
+.stg .rw>span.m{transition:color .5s}.stg .rw.on>span.m:first-child{color:var(--acc)}
+.stg .rw>span.m:not(:first-child){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stg .rw .g{display:none}
+.stg .pl{display:flex;flex-direction:column;align-self:center;border:1px solid var(--line);background:var(--bg);text-shadow:none;container-type:inline-size}
+.pl>.m{display:flex;justify-content:space-between;gap:12px;padding:9px 12px}.pl b{color:var(--fg)}
+.pz{border-block:1px solid var(--line);display:grid;place-items:center;height:min(56svh,100cqi)}
+.pz pre{margin:0;font-size:min(calc(84cqi/(var(--cw)*.6)),calc(40svh/(var(--ch)*1.25)));line-height:1.25}
+@media (max-width:760px){.stg .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:14px;padding:calc(env(safe-area-inset-top,0px) + 106px) 0 18px}
+.stg .pl{grid-row:2;align-self:start}.pz{height:clamp(116px,calc(100svh - 520px),30svh)}.pz pre{font-size:min(calc(80cqi/(var(--cw)*.6)),calc(clamp(92px,calc(100svh - 550px),24svh)/(var(--ch)*1.25)))}
+.stg .rw{grid-template-columns:44px minmax(0,1fr)}.stg .rw{padding:clamp(2px,calc(2.4svh - 12px),12px) 0}.stg .rw h2{font-size:min(13vw,calc(21svh/var(--n)))}.stg .rw p{line-height:1.45}.stg .rw.on p{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -531,7 +552,7 @@ addEventListener('pointerup',function(){dg=0;fl.classList.remove('dg')});
 fl.addEventListener('scroll',function(){fpb.style.width=(fl.scrollLeft/((fl.scrollWidth-fl.clientWidth)||1)*100)+'%'},{passive:true});
 var pv=document.getElementById('pv');
 document.querySelectorAll('.rw').forEach(function(r){
-r.addEventListener('pointerenter',function(){pv.firstElementChild.textContent=r.querySelector('.g').textContent;pv.classList.add('on')});
+r.addEventListener('pointerenter',function(){if(r.closest('.stg'))return;pv.firstElementChild.textContent=r.querySelector('.g').textContent;pv.classList.add('on')});
 r.addEventListener('pointerleave',function(){pv.classList.remove('on')});
 r.addEventListener('pointermove',function(e){
 /* l'aperçu suit le curseur dans l'espace libre de la ligne : jamais sur le texte, jamais sur les colonnes d'infos */
@@ -579,6 +600,34 @@ document.addEventListener('keydown',function(e){if(gDone)return;if(['Enter',' ',
 
 addEventListener('hashchange',route);addEventListener('scroll',function(){if(inT)tick()},{passive:true});
 size();requestAnimationFrame(loop);route();build();
+})();
+</script>
+
+<!-- Projets en scène : la liste reste à l'écran pendant qu'on défile, le projet actif s'allume et son dessin ASCII se trace.
+     Fonctionne avec n'importe quel nombre de <li class="rw">. Mouvement réduit ou écran trop bas : la liste simple reste en place. -->
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var sec=document.getElementById('projets'),rows=[].slice.call(sec.querySelectorAll('.rw')),n=rows.length,mq=matchMedia('(min-width:761px) and (min-height:560px),(min-height:620px)');if(!n)return;
+var pin=document.createElement('div');pin.className='pin';while(sec.firstChild)pin.appendChild(sec.firstChild);sec.appendChild(pin);
+var pl=document.createElement('div');pl.className='pl';pl.setAttribute('aria-hidden','true');
+pl.innerHTML='<div class="m"><b></b><span></span></div><div class="pz"><pre></pre></div><div class="m"><span></span><span></span></div>';pin.appendChild(pl);
+var pre=pl.querySelector('pre'),T=pl.querySelectorAll('.m b,.m span'),cur=-1,last='',on=0;
+function two(i){return(i<10?'0':'')+i}
+var A=rows.map(function(r,i){var m=r.querySelectorAll('span.m'),L=r.querySelector('.g').textContent.replace(/\s+$/,'').split('\n'),w=Math.max.apply(0,L.map(function(l){return l.length}));
+r.addEventListener('click',function(){if(on)go(i)});
+return{l:L.map(function(l){while(l.length<w)l+=' ';return l}),w:w,h:L.length,code:m[0].textContent,tag:m[1]?m[1].textContent:'',file:m[2]?m[2].textContent:''}});
+pin.style.setProperty('--n',n);pl.style.setProperty('--cw',Math.max.apply(0,A.map(function(a){return a.w})));pl.style.setProperty('--ch',Math.max.apply(0,A.map(function(a){return a.h})));
+function go(i){var r=sec.getBoundingClientRect(),y=r.top+scrollY+(r.height-pin.offsetHeight)*(i+.6)/n;if(window.__lenis)__lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:'smooth'})}
+/* p : 0 → 1, part du dessin déjà tracée, de gauche à droite avec un front irrégulier */
+function art(a,p){var s='',i,j,f=p*(a.w+3);for(j=0;j<a.h;j++){for(i=0;i<a.w;i++)s+=i+((j*7+i*3)%4)*.75<f?a.l[j][i]:' ';s+='\n'}return s}
+function upd(){if(!on)return;var r=sec.getBoundingClientRect();if(!r.height||r.top>innerHeight||r.bottom<0)return;
+var run=r.height-pin.offsetHeight,x=-r.top/run*n,i=Math.max(0,Math.min(n-1,Math.floor(x))),t=x-i;
+if(i===0)t=Math.max(0,(t+.35)/1.35); /* le premier dessin commence avant que la scène se fixe */
+if(i!==cur){cur=i;rows.forEach(function(e,k){e.classList.toggle('on',k===i)});T[0].textContent='[ '+A[i].file+' ]';T[1].textContent=A[i].code;T[2].textContent=A[i].tag;T[3].textContent=two(i+1)+' / '+two(n)}
+var s=art(A[i],Math.min(1,t/.55));if(s!==last){last=s;pre.textContent=s}}
+function mode(){on=mq.matches;sec.classList.toggle('stg',on);upd();dispatchEvent(new Event('resize'));if(window.ScrollTrigger)ScrollTrigger.refresh()}
+mq.addEventListener('change',mode);addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);mode();
 })();
 </script>
 
@@ -674,7 +723,7 @@ else{(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0)}
 /* ancres du menu : défilement lissé, sans casser le routage #trail */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||document.getElementById('home').hidden)return;
 var h=a.getAttribute('href');if(h.length<2||h==='#trail')return;var t=document.querySelector(h);if(!t)return;
-e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.3});history.replaceState(null,'',h);window.__lh=h})}
+e.preventDefault();lenis.scrollTo(t,{offset:t.classList.contains('stg')?90+t.offsetHeight*.1:-70,duration:1.3});history.replaceState(null,'',h);window.__lh=h})}
 if(H.classList.contains('gating')){var mo=new MutationObserver(function(){if(!H.classList.contains('gating')){mo.disconnect();init()}});mo.observe(H,{attributes:true,attributeFilter:['class']})}else init();
 })();
 </script>

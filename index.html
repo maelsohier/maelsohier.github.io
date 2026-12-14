@@ -252,6 +252,8 @@ html.lenis,html.lenis body{height:auto}
 nav a.cta{color:var(--acct,var(--acc));border-color:var(--acct,var(--acc))}nav a.cta:hover{background:var(--acct,var(--acc));color:var(--on)}
 .seg button,:is(#trailv,#t3lab) .m,.cpt{color:var(--mutt,var(--mut))}
 .seg button[aria-pressed=true]{color:var(--on)}
+/* 10. lien Trail : les petits libellés restent lisibles quand le relief ou la trace passe dessous */
+.tb2>span.m{align-self:flex-start;background:color-mix(in srgb,var(--bg) 90%,transparent);padding:2px 6px;margin-left:-6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style>
 </head>
 <body>

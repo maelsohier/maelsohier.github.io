@@ -276,9 +276,6 @@ header{background:color-mix(in srgb,var(--bg) 95%,transparent)}
 body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:var(--grain),radial-gradient(115% 100% at 50% 45%,transparent 58%,rgb(0 0 0/.42) 100%)}
 [data-theme=light] body::after{background:var(--grain);filter:invert(1);opacity:.5}
 #gate::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain)}[data-theme=light] #gate::after{filter:invert(1);opacity:.5}
-/* C. portrait vivant : le canvas remplace le masque CSS (même image, mêmes couleurs) seulement quand il est prêt */
-.pimg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.portrait .pimg.live{background:none;-webkit-mask:none;mask:none}
 /* D. projets en scène : liste à gauche, dessin du projet actif à droite, fixés pendant le défilement */
 .pl{display:none}
 .stg .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,5vw,80px);padding:calc(env(safe-area-inset-top,0px) + 92px) 0 40px}
@@ -725,60 +722,6 @@ if(mq){mq.style.animation='none';var mt=gsap.to(mq,{xPercent:-50,duration:70,eas
 ScrollTrigger.create({start:0,end:'max',onUpdate:function(self){var t=1+Math.min(8,Math.abs(self.getVelocity())/300);
 gsap.to(mt,{timeScale:t,duration:.25,overwrite:true,onComplete:function(){gsap.to(mt,{timeScale:1,duration:1.2})}})}})}
 addEventListener('load',function(){ScrollTrigger.refresh()});
-})();
-</script>
-
-<!-- Portrait vivant : les caractères s'écartent autour du curseur (ou du doigt) puis se reforment. L'image source n'est jamais modifiée ;
-     sans JS ou en mouvement réduit, le portrait CSS d'origine reste affiché tel quel. -->
-<script>
-(function(){
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var el=document.querySelector('.portrait .pimg');if(!el)return;
-var st=getComputedStyle(el),mk=/url\("?(data:[^")]+)"?\)/.exec(st.maskImage||st.webkitMaskImage||'');if(!mk)return;
-/* grille des caractères braille dans l'image (760 × 984 px) : pas et décalage, pour couper entre deux caractères */
-var PX=9.22,PY=15.225,OX=0,OY=11-15.225,IW=760,IH=984;
-var im=new Image(),cv=document.createElement('canvas'),cx=cv.getContext('2d'),base=document.createElement('canvas'),lit=document.createElement('canvas'),
-W=0,H=0,k=1,G=.09,C=[],X=-1e4,Y=-1e4,run=0,lt=0,seen=0;
-function tint(c,v){c.width=W;c.height=H;var g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,W,H);g.globalCompositeOperation='source-in';g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(v).trim();g.fillRect(0,0,W,H)}
-function size(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(el.clientWidth*d),h=Math.round(el.clientHeight*d);if(!w||!h)return;
-if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;k=d;var sx=W/IW,sy=H/IH,n=0,i,j,x0,x1,y0,y1,o;
-for(j=0;OY+j*PY<IH;j++)for(i=0;OX+i*PX<IW;i++){x0=Math.max(0,Math.round((OX+i*PX)*sx));x1=Math.min(W,Math.round((OX+(i+1)*PX)*sx));y0=Math.max(0,Math.round((OY+j*PY)*sy));y1=Math.min(H,Math.round((OY+(j+1)*PY)*sy));
-if(x1<=x0||y1<=y0)continue;o=C[n]||(C[n]={dx:0,dy:0,vx:0,vy:0,s:.7+Math.random()*.6});o.x=x0;o.y=y0;o.w=x1-x0;o.h=y1-y0;n++}
-C.length=n}
-tint(base,'--acc');tint(lit,'--fg');draw()}
-function draw(){var i,c,a,m;cx.clearRect(0,0,W,H);cx.drawImage(base,0,0);
-for(i=0;i<C.length;i++){c=C[i];if(c.dx||c.dy)cx.clearRect(c.x,c.y,c.w,c.h)}
-for(i=0;i<C.length;i++){c=C[i];if(!c.dx&&!c.dy)continue;
-cx.globalAlpha=1;cx.drawImage(base,c.x,c.y,c.w,c.h,c.x+c.dx,c.y+c.dy,c.w,c.h);
-m=Math.abs(c.dx)+Math.abs(c.dy);a=Math.min(1,m/(13*k));if(a>.04){cx.globalAlpha=a;cx.drawImage(lit,c.x,c.y,c.w,c.h,c.x+c.dx,c.y+c.dy,c.w,c.h)}}
-cx.globalAlpha=1}
-/* ressort : chaque caractère vise sa place, décalée si le curseur est proche */
-function step(){var r=cv.getBoundingClientRect(),mx=(X-r.left)*k,my=(Y-r.top)*k,R=W*.3,F=W*.048,i,c,x,y,d,f,tx,ty,live=0;
-if(G<.09)G=Math.min(.09,G*1.045+.0001); /* raideur faible au début : rassemblement lent à l'entrée, puis réponse vive */
-for(i=0;i<C.length;i++){c=C[i];x=c.x+c.w/2-mx;y=c.y+c.h/2-my;tx=ty=0;
-if(x<R&&x>-R&&y<R&&y>-R){d=Math.sqrt(x*x+y*y)||1;if(d<R){f=1-d/R;f=f*f*(3-2*f)*F;tx=x/d*f;ty=y/d*f}}
-if(!tx&&!ty&&!c.dx&&!c.dy)continue;
-c.vx=(c.vx+(tx-c.dx)*G*c.s)*.8;c.vy=(c.vy+(ty-c.dy)*G*c.s)*.8;c.dx+=c.vx;c.dy+=c.vy;
-if(Math.abs(c.vx)+Math.abs(c.vy)+Math.abs(tx-c.dx)+Math.abs(ty-c.dy)+(G<.09?1:0)>.06)live=1;else{c.dx=tx;c.dy=ty;c.vx=c.vy=0}}
-return live}
-function loop(t){var n=Math.max(1,Math.min(3,Math.round((t-lt)/16.7))),l=0;lt=t;while(n--)l=step();draw();if(l)requestAnimationFrame(loop);else run=0}
-function wake(){if(!run&&seen&&W){run=1;lt=performance.now();requestAnimationFrame(loop)}}
-function move(x,y){var r=cv.getBoundingClientRect(),g=r.width*.3,was=X>-1e3;
-if(x>r.left-g&&x<r.right+g&&y>r.top-g&&y<r.bottom+g){X=x;Y=y;wake()}else if(was){X=Y=-1e4;wake()}}
-function out(){if(X>-1e3){X=Y=-1e4;wake()}}
-im.onload=function(){cv.setAttribute('aria-hidden','true');el.appendChild(cv);el.classList.add('live');
-/* entrée : les caractères partent dispersés et se rassemblent quand le portrait arrive à l'écran */
-size();C.forEach(function(c){var a=Math.random()*6.2832,q=(.05+Math.random()*.22)*W;c.dx=Math.cos(a)*q;c.dy=Math.sin(a)*q});G=.002;draw();
-new ResizeObserver(size).observe(el);
-new MutationObserver(size).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-palette']});
-function go(){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){seen=1;wake()},350)}},{threshold:.3}).observe(el)}
-var R=document.documentElement;if(R.classList.contains('gating')){var mo=new MutationObserver(function(){if(!R.classList.contains('gating')){mo.disconnect();go()}});mo.observe(R,{attributes:true,attributeFilter:['class']})}else go();
-addEventListener('pointermove',function(e){if(e.pointerType==='mouse')move(e.clientX,e.clientY)},{passive:true});
-document.addEventListener('pointerleave',out);
-el.addEventListener('touchstart',function(e){move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-el.addEventListener('touchmove',function(e){move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-el.addEventListener('touchend',out);el.addEventListener('touchcancel',out)};
-im.src=mk[1];
 })();
 </script>
 

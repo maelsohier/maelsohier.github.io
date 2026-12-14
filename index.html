@@ -232,6 +232,8 @@ html.lenis,html.lenis body{height:auto}
 /* 2. cursus : cartes plus larges sur grand écran pour que le carrousel défile vraiment */
 .cd{flex-basis:min(560px,80vw)}
 .cc button:disabled{opacity:.3;cursor:default}.cc button:disabled:hover{background:none;color:var(--fg);border-color:var(--line)}
+/* 4. cursus : titres calés en haut de chaque carte (même hauteur d’une carte à l’autre), dessin en bas */
+.cd{justify-content:flex-start}.cd>div{margin-top:clamp(22px,4vh,40px)}.cd pre{margin-top:auto;padding-top:20px}
 </style>
 </head>
 <body>

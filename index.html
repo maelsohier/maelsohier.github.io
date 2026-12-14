@@ -257,6 +257,8 @@ nav a.cta{color:var(--acct,var(--acc));border-color:var(--acct,var(--acc))}nav a
 /* 11. trace de l’accueil : elle passe derrière le texte sans le barrer ; la barre du haut ne laisse plus voir la trace ni le texte en dessous */
 header{background:color-mix(in srgb,var(--bg) 95%,transparent)}
 .hero .b>p{width:fit-content;background:var(--bg);box-shadow:0 0 0 6px var(--bg)}
+/* 13. écrans tactiles : pastilles et boutons du menu à 30 px minimum, mieux espacés */
+@media (max-width:760px),(pointer:coarse){.seg{gap:8px}.seg button.sw{width:30px;height:30px}.seg button[data-t]{min-height:30px;padding:4px 12px}nav a.cta{display:inline-block;padding:5px 12px}}
 </style>
 </head>
 <body>

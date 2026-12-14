@@ -117,7 +117,7 @@ header{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 
 /* ===== v5 : parties à formes différentes, trace irrégulière ===== */
 #mt{z-index:1}main{z-index:2;text-shadow:0 0 10px var(--bg),0 0 2px var(--bg)}
-.mpth{stroke-width:1.75;opacity:.8}.mg{opacity:.3}
+.mpth{stroke-width:1.75;stroke:color-mix(in srgb,var(--acc) 80%,var(--bg))}.mg{opacity:.3}
 .sx{margin-top:clamp(100px,18vh,220px)}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .sh h2,.sx>h2{margin-bottom:0}
@@ -348,7 +348,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 </div>
 </header>
 
-<div id="home"><svg id="mt" aria-hidden="true"><path id="mgh" class="mg"/><path id="mp" class="mpth"/><g id="mn"></g><g id="mh"><circle r="10" fill="none" stroke="var(--acc)" opacity=".45"/><rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" fill="var(--acc)"/></g></svg><main>
+<div id="home"><svg id="mt" aria-hidden="true"><g id="mgh" class="mg"></g><g id="mp" class="mpth"></g><g id="mn"></g><g id="mh"><circle r="10" fill="none" stroke="var(--acc)" opacity=".45"/><rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" fill="var(--acc)"/></g></svg><main>
 <div class="hero" id="accueil">
 <div class="b q" style="--i:0">
 <p class="m">~/portfolio &gt; whoami</p>
@@ -540,17 +540,28 @@ function route(){var tr=location.hash==='#trail';
 if(tr&&!inT){inT=true;sv={y:scrollY,h:(window.__lh!==undefined?window.__lh:lh),c:car.scrollLeft,f:fl.scrollLeft};cur=R.getAttribute('data-palette');R.setAttribute('data-palette','trail');home.hidden=true;cv.hidden=true;tv.hidden=false;pal.style.visibility='hidden';jump(0);if(!ok)init();tick()}
 else if(!tr&&inT){inT=false;R.setAttribute('data-palette',cur);tv.hidden=true;home.hidden=false;cv.hidden=false;pal.style.visibility='';cols_();dispatchEvent(new Event('resize')); /* terrain, trace et scènes se recalculent (utile si on est arrivé directement sur #trail) */if(window.ScrollTrigger)ScrollTrigger.refresh();var el=null;try{el=location.hash.length>1&&document.querySelector(location.hash)}catch(e){}
 if(sv&&location.hash===sv.h){car.scrollLeft=sv.c;fl.scrollLeft=sv.f;jump(sv.y)}else if(el){jump(el.getBoundingClientRect().top+scrollY-70)}else{jump(0)}}lh=location.hash;window.__lh=undefined}
-var mt=document.getElementById('mt'),mp=document.getElementById('mp'),mgh=document.getElementById('mgh'),mh=document.getElementById('mh'),ML=0,tk=0,rv=document.getElementById('rv'),ws;
+var mt=document.getElementById('mt'),mp=document.getElementById('mp'),mgh=document.getElementById('mgh'),mh=document.getElementById('mh'),ML=0,tk=0,SG=[],TB=[],sc=-1,rv=document.getElementById('rv'),ws;
 rv.innerHTML=rv.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');ws=rv.querySelectorAll('.w');
 function build(){if(home.hidden)return;var o=home.getBoundingClientRect(),W=o.width,H=o.height,N=Math.max(8,Math.round(H/110)),P=[],i,x,k,a,b,c,e,d;
 mt.setAttribute('viewBox','0 0 '+W+' '+H);
 for(i=0;i<=N;i++){x=W*(.5+.2*Math.sin(i*.83+1)+.11*Math.sin(i*2.17+.5)+.07*Math.sin(i*4.1))+W*.05*(((Math.sin(i*91.7)*43758.5)%1+1)%1-.5);P.push([Math.min(W*.9,Math.max(W*.1,x)),i*H/N])}
-d='M'+P[0][0]+' '+P[0][1];
-for(k=0;k<N;k++){a=P[Math.max(0,k-1)];b=P[k];c=P[k+1];e=P[Math.min(N,k+2)];d+='C'+(b[0]+(c[0]-a[0])/6)+' '+(b[1]+(c[1]-a[1])/6)+' '+(c[0]-(e[0]-b[0])/6)+' '+(c[1]-(e[1]-b[1])/6)+' '+c[0]+' '+c[1]}
-mgh.setAttribute('d',d);mp.setAttribute('d',d);ML=mp.getTotalLength();mp.style.strokeDasharray=ML;upd()}
-function upd(){if(home.hidden||!ML)return;var ty=innerHeight*.55-home.getBoundingClientRect().top,lo=0,hi=ML,m,p,i,r,q,n=ws.length;
-if(ty>0){for(i=0;i<14;i++){m=(lo+hi)/2;p=mp.getPointAtLength(m);if(p.y<ty)lo=m;else hi=m}}
-p=mp.getPointAtLength(lo);mp.style.strokeDashoffset=ML-lo;mh.setAttribute('transform','translate('+p.x+' '+p.y+')');
+/* la trace est découpée en tronçons : seul le tronçon en cours est redessiné au défilement (une seule grande courbe coûtait cher sur une page longue) */
+mgh.textContent=mp.textContent='';SG=[];TB=[];sc=-1;ML=0;
+function pth(g,v){var t=document.createElementNS('http://www.w3.org/2000/svg','path');t.setAttribute('d',v);g.appendChild(t);return t}
+for(k=0;k<N;k++){if(k%4===0)d='M'+b4(P[k]);a=P[Math.max(0,k-1)];b=P[k];c=P[k+1];e=P[Math.min(N,k+2)];
+d+='C'+(b[0]+(c[0]-a[0])/6)+' '+(b[1]+(c[1]-a[1])/6)+' '+(c[0]-(e[0]-b[0])/6)+' '+(c[1]-(e[1]-b[1])/6)+' '+b4(c);
+if(k%4===3||k===N-1){pth(mgh,d);var t=pth(mp,d),l=t.getTotalLength(),j,q;t.style.visibility='hidden';
+/* table des positions (hauteur → point et longueur), pour ne plus interroger la courbe à chaque image */
+for(j=SG.length?1:0;j<=32;j++){q=t.getPointAtLength(l*j/32);TB.push([q.y,q.x,ML+l*j/32])}
+SG.push({e:t,a:ML,l:l});ML+=l}}
+function b4(v){return v[0]+' '+v[1]}
+upd()}
+function upd(){if(home.hidden||!ML)return;var ty=innerHeight*.55-home.getBoundingClientRect().top,lo=0,hi=TB.length-1,m,i,r,q,n=ws.length,A,B,f,l,k;
+while(hi-lo>1){m=(lo+hi)>>1;if(TB[m][0]<ty)lo=m;else hi=m}
+A=TB[lo];B=TB[hi];f=Math.max(0,Math.min(1,(ty-A[0])/((B[0]-A[0])||1)));l=A[2]+(B[2]-A[2])*f;
+for(k=0;k<SG.length-1&&SG[k+1].a<=l;)k++;
+if(k!==sc){SG.forEach(function(s,j){s.e.style.visibility=j<=k?'':'hidden';s.e.style.strokeDasharray=j===k?s.l+' '+(s.l+9):'';s.e.style.strokeDashoffset=''});sc=k}
+SG[k].e.style.strokeDashoffset=SG[k].l-(l-SG[k].a);mh.setAttribute('transform','translate('+(A[1]+(B[1]-A[1])*f)+' '+(A[0]+(B[0]-A[0])*f)+')');
 r=rv.getBoundingClientRect();q=Math.max(0,Math.min(1,(innerHeight*.88-r.top)/(innerHeight*.5)));
 for(i=0;i<n;i++)ws[i].classList.toggle('on',i<q*n)}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;upd()})}},{passive:true});

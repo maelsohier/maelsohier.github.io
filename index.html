@@ -239,7 +239,7 @@ html.lenis,html.lenis body{height:auto}
 .btn{text-shadow:none}
 /* 6. projets : noms de projet sous les titres de partie (hiérarchie), infos à droite plus lisibles et alignées */
 .rw h2{font-size:clamp(40px,6.2vw,88px)}
-.rw{grid-template-columns:64px minmax(0,1fr) minmax(150px,200px) 110px;column-gap:24px}
+@media (min-width:761px){.rw{grid-template-columns:64px minmax(0,1fr) minmax(150px,200px) 110px;column-gap:24px}}
 .rw>span.m:nth-of-type(2){color:var(--fg)}.rw>span.m:last-of-type{text-align:right}
 .rw p{margin-top:4px}
 @media (max-width:760px){.rw>span.m:last-of-type{text-align:left}}

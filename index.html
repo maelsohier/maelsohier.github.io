@@ -229,6 +229,9 @@ html.lenis,html.lenis body{height:auto}
 /* ===== Finitions audit (déc. 2026) ===== */
 /* 1. page trail, mobile : le titre passe sous la barre (qui tient sur 2 lignes) */
 @media (max-width:760px){#t3lab .tin{top:calc(env(safe-area-inset-top,0px) + 140px)}}
+/* 2. cursus : cartes plus larges sur grand écran pour que le carrousel défile vraiment */
+.cd{flex-basis:min(560px,80vw)}
+.cc button:disabled{opacity:.3;cursor:default}.cc button:disabled:hover{background:none;color:var(--fg);border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -465,7 +468,10 @@ var car=document.getElementById('car'),cn=document.getElementById('cn');
 function cw(){return car.firstElementChild.offsetWidth+16}
 document.getElementById('cprev').onclick=function(){car.scrollBy({left:-cw(),behavior:'smooth'})};
 document.getElementById('cnext').onclick=function(){car.scrollBy({left:cw(),behavior:'smooth'})};
-car.addEventListener('scroll',function(){cn.textContent='0'+(Math.round(car.scrollLeft/cw())+1)},{passive:true});
+/* compteur juste jusqu'à la dernière carte + flèches désactivées aux extrémités */
+function cix(){var mx=car.scrollWidth-car.clientWidth,n=car.children.length;return car.scrollLeft>=mx-4?n:Math.min(n,Math.round(car.scrollLeft/cw())+1)}
+function cup(){var mx=car.scrollWidth-car.clientWidth,v=[],cr=car.getBoundingClientRect();[].forEach.call(car.children,function(c,k){var r=c.getBoundingClientRect();if(r.left>=cr.left-1&&r.right<=cr.right+1)v.push(k+1)});if(!v.length)v=[cix()];cn.textContent='0'+v[0]+(v.length>1?'–0'+v[v.length-1]:'');document.getElementById('cprev').disabled=car.scrollLeft<=4;document.getElementById('cnext').disabled=car.scrollLeft>=mx-4}
+car.addEventListener('scroll',cup,{passive:true});addEventListener('resize',cup);cup();
 var fl=document.getElementById('film'),fpb=document.getElementById('fp'),dg=0,dx,dl;
 fl.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){dg=1;dx=e.clientX;dl=fl.scrollLeft;fl.classList.add('dg')}});
 addEventListener('pointermove',function(e){if(dg)fl.scrollLeft=dl-(e.clientX-dx)});

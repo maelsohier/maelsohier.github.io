@@ -407,14 +407,17 @@ function loop(t){requestAnimationFrame(loop);if(cv.hidden)return;if(!dirty&&(rm|
 function set(k,v){R.setAttribute('data-'+k,v);
 document.querySelectorAll(k==='palette'?'#pal button':'#thm button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-'+(k==='palette'?'p':'t'))===v))});
 cols_()}
-document.getElementById('pal').addEventListener('click',function(e){var p=e.target.getAttribute('data-p');if(p)set('palette',p)});
-document.getElementById('thm').addEventListener('click',function(e){var t=e.target.getAttribute('data-t');if(t)set('theme',t)});
+function keep(k,v){try{localStorage.setItem('ms-'+k,v)}catch(x){}}
+function recall(k,ok){try{var v=localStorage.getItem('ms-'+k);return ok.indexOf(v)>-1?v:null}catch(x){return null}}
+document.getElementById('pal').addEventListener('click',function(e){var p=e.target.closest('[data-p]');if(p){set('palette',p.dataset.p);keep('palette',p.dataset.p)}});
+document.getElementById('thm').addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t){set('theme',t.dataset.t);keep('theme',t.dataset.t)}});
 addEventListener('scroll',function(){dirty=1},{passive:true});
 addEventListener('resize',size);
 addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;dirty=1},{passive:true});
 document.addEventListener('pointerleave',function(){px=py=-999;dirty=1});
-set('palette',R.getAttribute('data-palette'));
-set('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+/* choix mémorisés (localStorage) ; sinon palette par défaut et thème du système */
+set('palette',recall('palette',['mono','bleu','bordeaux'])||R.getAttribute('data-palette'));
+set('theme',recall('theme',['light','dark'])||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 var sv=null,lh=location.hash;
 function jump(y){if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})}
 var home=document.getElementById('home'),tv=document.getElementById('trailv'),pal=document.getElementById('pal'),trr=document.getElementById('tr'),inT=false,cur,ok=0,gp,ep,hd,L,cp=[],CPS=[.2,.5,.82];

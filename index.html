@@ -267,7 +267,7 @@ header{background:color-mix(in srgb,var(--bg) 95%,transparent)}
 .cl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cl a[target]::after{content:"↗";color:var(--mut);transition:color .3s}
 .cl a[href]:hover,.cl a[href]:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--on)}.cl a[href]:hover::after{color:var(--on)}
-.cl a:not([href]){opacity:.55;cursor:help}
+.cl a:not([href]){color:var(--mut);cursor:help}
 /* ===== Immersif (déc. 2026) ===== */
 /* A. sombre par défaut : barres de défilement et contrôles du navigateur suivent le thème */
 [data-theme=dark]{color-scheme:dark}[data-theme=light]{color-scheme:light}
@@ -313,6 +313,10 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 .reel .fr.on img{filter:none}.reel .fr figcaption{transition:color .5s}.reel .fr.on figcaption{color:#ececec}
 .reel .sh>p.m b{color:#ececec}
 @media (max-width:760px){.reel .fi{height:clamp(170px,calc(100svh - var(--hh,92px) - 292px),500px)}}
+/* F. contact : dernière scène, la phrase occupe l’écran et se révèle ligne par ligne */
+.ct{min-height:78vh;min-height:78svh;display:flex;flex-direction:column;justify-content:center}
+.ct h2.big{font-size:clamp(42px,8vw,124px)}
+.cln{display:block;overflow:hidden;white-space:nowrap;padding:.1em .04em .14em 0;margin:-.1em 0 -.14em}.cln>span{display:block}
 </style>
 </head>
 <body>
@@ -688,10 +692,20 @@ var H0=document.documentElement;
 if(H0.classList.contains('gating')){var mo=new MutationObserver(function(){if(!H0.classList.contains('gating')){mo.disconnect();heroIn()}});mo.observe(H0,{attributes:true,attributeFilter:['class']})}else heroIn();
 gsap.to('.portrait',{yPercent:-7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 /* apparitions au défilement (une seule fois) */
-[['#formation .cd','#formation'],['#projets .rw','#projets'],['#photo .fr','#photo'],['.ab .kv span','.ab'],['#contact .stk span,#contact p,#contact .cl a','#contact']].forEach(function(g){
+[['#formation .cd','#formation'],['#projets .rw','#projets'],['#photo .fr','#photo'],['.ab .kv span','.ab']].forEach(function(g){
 var els=gsap.utils.toArray(g[0]);if(!els.length)return;
 gsap.from(els,{opacity:0,y:36,duration:.9,ease:E,stagger:.09,scrollTrigger:{trigger:g[1],start:'top 82%',once:true}})});
-gsap.utils.toArray('.sh h2,.ct h2').forEach(function(h){gsap.from(h,{opacity:0,y:40,duration:1,ease:E,scrollTrigger:{trigger:h,start:'top 90%',once:true}})});
+gsap.utils.toArray('.sh h2').forEach(function(h){gsap.from(h,{opacity:0,y:40,duration:1,ease:E,scrollTrigger:{trigger:h,start:'top 90%',once:true}})});
+/* contact : la grande phrase se révèle ligne par ligne, puis les icônes. Les lignes sont mesurées au dernier moment, le texte d'origine est remis ensuite. */
+(function(){var h=document.querySelector('.ct h2'),ic=gsap.utils.toArray('#contact .cl li');if(!h)return;var txt=h.textContent;
+gsap.set(h,{autoAlpha:0});gsap.set(ic,{opacity:0,y:22});gsap.set('#contact>p',{opacity:0});
+ScrollTrigger.create({trigger:h,start:'top 78%',once:true,onEnter:function(){
+h.innerHTML=txt.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+var L=[],y=null;[].forEach.call(h.children,function(s){if(y===null||Math.abs(s.offsetTop-y)>8){L.push([]);y=s.offsetTop}L[L.length-1].push(s.textContent)});
+h.innerHTML=L.map(function(l){return '<span class="cln"><span>'+l.join(' ')+'</span></span>'}).join(' ');
+gsap.timeline().set(h,{autoAlpha:1}).to('#contact>p',{opacity:1,duration:.6},0)
+.from(h.querySelectorAll('.cln>span'),{yPercent:112,duration:1.25,ease:'power4.out',stagger:.16,onComplete:function(){h.textContent=txt;gsap.set(h,{clearProps:'all'})}},.1)
+.to(ic,{opacity:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'all'},.85)}})})();
 /* bande de montagnes : la vitesse suit celle du défilement */
 var mq=document.querySelector('.mq');
 if(mq){mq.style.animation='none';var mt=gsap.to(mq,{xPercent:-50,duration:70,ease:'none',repeat:-1});

@@ -637,7 +637,9 @@ if(tv&&window.__th){
 let ren,o,cam,ready=0,P=0;const mk=[],OV=new THREE.Vector3(),OL=new THREE.Vector3(),look=new THREE.Vector3(),f=new THREE.Vector3(),v=new THREE.Vector3();
 const labels=[0,1,2].map(i=>document.getElementById('c'+i)),tin=document.getElementById('tin');
 const col=()=>{if(!ready)return;o.colors();mk.forEach(m=>m[1].material.color.copy(P>=m[0]?o.cA:o.cM));render()};
-function size(){if(!ready)return;const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const k=Math.max(1,1.75/cam.aspect);OV.set(0,8.4*k,7.8*k);update(P)}
+function size(){if(!ready)return;const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const k=Math.max(1,1.75/cam.aspect);
+/* écran portrait : vue plus proche et plus plongeante pour que le relief remplisse l'écran (les bords latéraux sont rognés) */
+if(cam.aspect<1){const q=Math.max(1,Math.pow(1.75/cam.aspect,.72));OV.set(0,10.2*q,4.6*q)}else OV.set(0,8.4*k,7.8*k);update(P)}
 function render(){if(!ready||tv.hidden)return;mk.forEach((m,i)=>{v.copy(m[1].position).project(cam);const e=labels[i];if(e){e.style.left=(v.x*.5+.5)*100+'%';e.style.top=(-v.y*.5+.5)*100+'%';e.style.visibility=v.z>1?'hidden':''}});ren.render(o.sc,cam)}
 function update(p){P=p;if(!ready)return;
 const t=o.curve.getPointAt(Math.min(.9999,p)),k=sm(0,.1,p)*(1-sm(.9,1,p)),yaw=p*1.3+.5;

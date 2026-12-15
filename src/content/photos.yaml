@@ -1,5 +1,6 @@
 # Pellicule photo, dans l'ordre d'affichage.
-# fichier : nom de l'image dans public/photos/ (si elle manque, un cadre l'explique sur la page).
+# fichier : nom de l'image dans src/assets/photos/ (si elle manque, un cadre l'explique sur la page et la construction le signale).
+#           Dépose l'image en pleine qualité (2400 px de large suffisent) : le site crée lui-même les versions légères.
 # ratio   : largeur/hauteur de l'image (3/2 paysage, 4/5 portrait, 1/1 carré…).
 # legende : texte sous la photo ; titre : texte lu par les lecteurs d'écran (alt).
 - id: "1.1"

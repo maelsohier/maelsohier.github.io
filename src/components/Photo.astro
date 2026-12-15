@@ -1,15 +1,25 @@
 ---
-// Photo (#photo) : pellicule. Contenu : src/content/photos.yaml ; images dans public/photos/.
+// Photo (#photo) : pellicule. Contenu : src/content/photos.yaml ; images dans src/assets/photos/.
+// Chaque photo présente est déclinée en WebP à plusieurs largeurs : le navigateur charge celle qui suffit pour l'écran.
+// Une photo déclarée mais absente garde un cadre qui explique quoi faire (et la construction le signale).
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 const photos = await getCollection('photos');
+const images = import.meta.glob('../assets/photos/*', { eager: true, import: 'default' });
+const image = (f) => images[`../assets/photos/${f}`];
+for (const p of photos) if (!image(p.data.fichier)) console.warn(`[photos] ${p.id} : fichier manquant src/assets/photos/${p.data.fichier} (déclaré dans src/content/photos.yaml)`);
+// Largeur affichée ≈ hauteur du cadre (au plus ~64 % de l'écran) × ratio.
+const taille = (ratio) => { const [l, h] = ratio.split('/').map(Number); return `calc(64vh * ${(l / h).toFixed(3)})`; };
 ---
-<!-- EDIT:photo — dépose tes images dans public/photos/, puis décris-les dans src/content/photos.yaml (fichier, ratio, titre, légende ; ajoute un bloc pour ajouter une photo). -->
+<!-- EDIT:photo — dépose tes images dans src/assets/photos/, puis décris-les dans src/content/photos.yaml (fichier, ratio, titre, légende ; ajoute un bloc pour ajouter une photo). -->
 <section class="pb" id="photo">
 <div class="perf" aria-hidden="true"></div>
 <div class="sh" style="margin-top:26px"><div><p class="m">[photo] pellicule</p><h2>Photo</h2></div><p class="m">glisse ou défile →</p></div>
 <div class="film" id="film">
 {photos.map((p) => (
-<figure class="fr"><div class="fi" style={`--ar:${p.data.ratio}`}><span>[ photo {p.id} ]<br>photos/{p.data.fichier}</span><img src={`photos/${p.data.fichier}`} alt={`Photo ${p.id} : ${p.data.titre}`} draggable="false" loading="lazy" onerror="this.previousElementSibling.textContent='Photo introuvable : ajoute le fichier '+this.getAttribute('src')+' à côté de cette page.';this.remove()"></div><figcaption class="m">{p.id} — {p.data.legende}</figcaption></figure>
+<figure class="fr"><div class="fi" style={`--ar:${p.data.ratio}`}>{image(p.data.fichier)
+  ? <Fragment><span>[ photo {p.id} ]<br>photos/{p.data.fichier}</span><Image src={image(p.data.fichier)} alt={`Photo ${p.id} : ${p.data.titre}`} widths={[480, 800, 1200, 1600, 2000, 2400]} sizes={taille(p.data.ratio)} format="webp" quality={80} draggable="false" loading="lazy" /></Fragment>
+  : <span>Photo introuvable : ajoute le fichier src/assets/photos/{p.data.fichier}</span>}</div><figcaption class="m">{p.id} — {p.data.legende}</figcaption></figure>
 ))}
 </div>
 <div class="fp" aria-hidden="true"><i id="fp"></i></div>

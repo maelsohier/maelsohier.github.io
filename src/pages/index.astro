@@ -1,8 +1,12 @@
+---
+// Page unique du portfolio. Le CSS est importé ici (Astro le regroupe dans un <link>), les scripts par src/main.js.
+import '../style.css';
+---
 <!DOCTYPE html>
 <html lang="fr" data-palette="bordeaux" data-theme="dark">
 <head>
 <!--
-  PORTFOLIO MAËL SOHIER — projet Vite : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
+  PORTFOLIO MAËL SOHIER — projet Astro : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
   1. Jetons de couleur : 3 palettes × clair/sombre (data-palette / data-theme sur <html>) + palette « trail » verte.
   2. Terrain ASCII : <canvas id="f"> (courbes de niveau, creusé autour des éléments .q).
   3. Trace de la page principale : <svg id="mt">, calculée depuis la position des blocs .b (escalier) et dessinée au défilement.
@@ -15,11 +19,10 @@
 <title>Maël Sohier — Portfolio</title>
 <meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Le trail s’ouvre sur une page à part, en vert, où une trace se dessine au fil du défilement. Trois palettes, clair et sombre. Maquette provisoire.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating");
+<script is:inline>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating");
 /* thème et palette mémorisés appliqués avant le premier affichage (pas de flash) ; sombre par défaut */
 [["theme",/^(light|dark)$/],["palette",/^(mono|bleu|bordeaux)$/]].forEach(function(k){try{var v=localStorage.getItem("ms-"+k[0]);if(k[1].test(v))h.setAttribute("data-"+k[0],v)}catch(e){}})})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 
@@ -167,6 +170,6 @@
 <svg class="es w" viewBox="0 0 1000 120" aria-hidden="true"><path id="egh" fill="none" stroke="var(--line)" stroke-width="2"/><path id="ep" class="ep" pathLength="1"/></svg>
 <div class="tf m w"><span id="ts">départ</span><span>ALT rel. <b id="ta">0</b></span><span>tracé d’illustration</span></div>
 </div></div></div>
-<script type="module" src="/src/main.js"></script>
+<script>import '../main.js';</script>
 </body>
 </html>

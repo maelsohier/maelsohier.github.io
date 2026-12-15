@@ -36,7 +36,7 @@ Refonte de `maelsohier.github.io`. ASCII = langage d'illustration (pas un faux t
 
 ## Librairies (npm, versions figées dans `package.json`)
 Astro 7.5.1 (outil de construction, inclut Vite ; demande Node ≥ 22.23.4), GSAP 3.15.1 + ScrollTrigger (apparitions, inertie de la trace), Lenis 1.3.30 (défilement fluide, synchronisé avec ScrollTrigger, démarre après la porte), Three.js 0.187.0 (relief 3D, fichier séparé chargé après le reste). Elles sont intégrées au site construit : plus de CDN. Tout respecte `prefers-reduced-motion`. Les polices viennent encore de Google Fonts.
-**Feuille de route (validée le 15 déc. 2026)** : Vite ✓ → Astro ✓ → **lettres** « MAËL » en 3D sur l'accueil. La mise en ligne devra publier `dist/` (GitHub Action), à régler après Astro.
+**Feuille de route (validée le 15 déc. 2026)** : Vite ✓ → Astro ✓ → **lettres** « MAËL » en 3D sur l'accueil. **En ligne depuis le 15 déc. 2026** sur https://maelsohier.github.io : chaque `git push` sur `main` déclenche `.github/workflows/deploy.yml` (construit et publie `dist/`). Le dépôt est **public** : `docs/` reste local (ignoré), commits signés avec l'adresse masquée GitHub. Ancien site : branche `ancien-site` (et étiquette `ancien-site-2026-12-15`). **Ne jamais pousser sans l'accord de Maël** : un push publie immédiatement.
 
 ## Pièges
 - Ne jamais enregistrer la page depuis un navigateur ou un hébergeur (Cloudflare injecte `cdn-cgi`, `rocket-loader`, `type="…-text/javascript"` qui **cassent le JS**). Éditer les sources (`src/`), jamais `dist/`.

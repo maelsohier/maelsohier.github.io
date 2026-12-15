@@ -2,12 +2,12 @@
 <html lang="fr" data-palette="bordeaux" data-theme="dark">
 <head>
 <!--
-  PORTFOLIO MAËL SOHIER — fichier unique, fonctionne en double-clic (aucun serveur requis).
+  PORTFOLIO MAËL SOHIER — projet Vite : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
   1. Jetons de couleur : 3 palettes × clair/sombre (data-palette / data-theme sur <html>) + palette « trail » verte.
   2. Terrain ASCII : <canvas id="f"> (courbes de niveau, creusé autour des éléments .q).
   3. Trace de la page principale : <svg id="mt">, calculée depuis la position des blocs .b (escalier) et dessinée au défilement.
   4. Page trail : vue #trailv affichée sur l’URL #trail ; la trace (#gp) et le profil (#ep) suivent le défilement.
-  PHOTOS : crée un dossier « photos » à côté de ce fichier, puis dépose 01.jpg, 02.jpg… (voir la section #photo).
+  PHOTOS : dépose 01.jpg, 02.jpg… dans public/photos/ (voir la section #photo).
   Cherche « EDIT: » dans ce fichier pour retrouver chaque endroit à remplir.
   À COMPLÉTER : formation, alternance, textes des projets, description trail, adresse e-mail, vraie trace GPS (path #gp).
 -->
@@ -404,7 +404,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 +-----------------+</pre></li>
 </ul></section>
 
-<!-- EDIT:photo — dépose tes images dans le dossier "photos" (01.jpg à 06.jpg). Change le ratio (--ar) et la légende de chaque <figure class="fr">. Copie une <figure> pour en ajouter. -->
+<!-- EDIT:photo — dépose tes images dans le dossier "public/photos" (01.jpg à 06.jpg). Change le ratio (--ar) et la légende de chaque <figure class="fr">. Copie une <figure> pour en ajouter. -->
 <section class="pb" id="photo">
 <div class="perf" aria-hidden="true"></div>
 <div class="sh" style="margin-top:26px"><div><p class="m">[photo] pellicule</p><h2>Photo</h2></div><p class="m">glisse ou défile →</p></div>
@@ -741,9 +741,8 @@ if(H.classList.contains('gating')){var mo=new MutationObserver(function(){if(!H.
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
 const S=.01,K=1.7,SEG=300,RAD=6,H=document.documentElement,NS='http://www.w3.org/2000/svg';
 const th=(x,y)=>window.__th(x,y),css=n=>getComputedStyle(H).getPropertyValue(n).trim()||'#888';
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};

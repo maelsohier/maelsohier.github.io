@@ -1,8 +1,11 @@
 ---
 // Mise en page commune : <head> (commentaire d'orientation, script anti-flash du thème, polices) et chargement des scripts.
+// accueil (par défaut) : porte d'entrée + tous les effets (src/main.js). Pages secondaires (projets, english) : thème seulement (src/sous-page.js).
 import '../style.css';
+interface Props { titre?: string; lang?: string; accueil?: boolean; description?: string }
+const { titre = 'Maël Sohier — Portfolio', lang = 'fr', accueil = true, description } = Astro.props;
 ---
-<html lang="fr" data-palette="bordeaux" data-theme="dark">
+<html lang={lang} data-palette="bordeaux" data-theme="dark" data-page={accueil ? 'accueil' : 'sous'}>
 <head>
 <!--
   PORTFOLIO MAËL SOHIER — projet Astro : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
@@ -15,16 +18,17 @@ import '../style.css';
   À COMPLÉTER : formation, alternance, textes des projets, description trail, adresse e-mail, vraie trace GPS (path #gp).
 -->
 <meta charset="utf-8">
-<title>Maël Sohier — Portfolio</title>
+<title>{titre}</title>
+{description && <meta name="description" content={description}>}
 <meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Le trail s’ouvre sur une page à part, en vert, où une trace se dessine au fil du défilement. Trois palettes, clair et sombre. Maquette provisoire.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script is:inline>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating");
+<script is:inline>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g&&h.getAttribute("data-page")==="accueil")h.classList.add("gating");
 /* thème et palette mémorisés appliqués avant le premier affichage (pas de flash) ; sombre par défaut */
 [["theme",/^(light|dark)$/],["palette",/^(mono|bleu|bordeaux)$/]].forEach(function(k){try{var v=localStorage.getItem("ms-"+k[0]);if(k[1].test(v))h.setAttribute("data-"+k[0],v)}catch(e){}})})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <slot />
-<script>import '../main.js';</script>
+{accueil ? <script>import '../main.js';</script> : <script>import '../sous-page.js';</script>}
 </body>
 </html>

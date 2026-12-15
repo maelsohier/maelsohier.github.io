@@ -1,0 +1,35 @@
+---
+// Page d'un projet (/projets/<slug>/) : nom complet, explications (texte du fichier .md), lien (rapport, code…), dessin ASCII.
+// Contenu : src/content/projets/*.md. Une page est créée pour chaque fichier.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EnTete from '../../components/EnTete.astro';
+import PiedDePage from '../../components/PiedDePage.astro';
+import { dessin } from '../../lib/dessin.js';
+
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.code.localeCompare(b.data.code));
+  return projets.map((p, i) => ({ params: { slug: p.id }, props: { p, i, n: projets.length, suivant: projets[(i + 1) % projets.length] } }));
+}
+const { p, i, n, suivant } = Astro.props;
+const { Content } = await render(p);
+const deux = (k) => String(k).padStart(2, '0');
+const externe = p.data.lien && /^https?:/.test(p.data.lien);
+---
+<Base titre={`${p.data.nom} — Maël Sohier`} description={p.data.description} accueil={false}>
+<EnTete racine="/" />
+<main class="prj">
+<p class="m">~/portfolio &gt; projets &gt; {p.id}</p>
+<p class="m prj-c">[projet] {p.data.code} · {p.data.tags}</p>
+<h1>{p.data.nom}</h1>
+<div class="prj-g">
+<div class="prj-t">
+<Content />
+{p.data.lien && <p class="prj-l"><a class="btn" href={p.data.lien} target="_blank" rel="noopener">{p.data.lienTexte}&nbsp;↗</a>{externe ? <span class="m">sur GitHub</span> : <span class="m">PDF</span>}</p>}
+</div>
+<figure class="prj-d" aria-hidden="true"><div class="m"><b>[ {p.data.fichier} ]</b><span>{p.data.code}</span></div><pre>{dessin(p)}</pre><div class="m"><span>{p.data.tags}</span><span>{deux(i + 1)} / {deux(n)}</span></div></figure>
+</div>
+<div class="prj-n m" role="navigation" aria-label="Autres projets"><a class="lk" href="/#projets">← tous les projets</a><a class="lk" href={`/projets/${suivant.id}/`}>suivant : {suivant.data.titre} →</a></div>
+</main>
+<PiedDePage haut="#" />
+</Base>

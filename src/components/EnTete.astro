@@ -1,9 +1,10 @@
 ---
-// En-tête fixe : logo, menu, palettes et clair/sombre.
+// En-tête fixe : logo, menu, palettes et clair/sombre. racine = '/' sur les pages secondaires (les liens ramènent à l'accueil).
+const { racine = '' } = Astro.props;
 ---
 <header>
-<a class="logo" href="#accueil"><i>&gt;_</i>mael.sohier</a>
-<nav class="m"><a class="lk" href="#formation">études</a>&nbsp; <a class="lk" href="#experiences">expériences</a>&nbsp; <a class="lk" href="#projets">projets</a>&nbsp; <a class="lk" href="#photo">photo</a>&nbsp; <a class="lk" href="#apropos">à propos</a>&nbsp; <a class="lk" href="#trail">trail</a>&nbsp; <a class="lk cta" href="#contact">contact</a></nav>
+<a class="logo" href={`${racine}#accueil`}><i>&gt;_</i>mael.sohier</a>
+<nav class="m"><a class="lk" href={`${racine}#formation`}>études</a>&nbsp; <a class="lk" href={`${racine}#experiences`}>expériences</a>&nbsp; <a class="lk" href={`${racine}#projets`}>projets</a>&nbsp; <a class="lk" href={`${racine}#photo`}>photo</a>&nbsp; <a class="lk" href={`${racine}#apropos`}>à propos</a>&nbsp; <a class="lk" href={`${racine}#trail`}>trail</a>&nbsp; <a class="lk cta" href={`${racine}#contact`}>contact</a></nav>
 <div class="ctl">
 <div class="seg" id="pal"><button class="sw" data-p="mono" aria-label="Palette monochrome" style="--c:linear-gradient(135deg,#0e0e0e 50%,#fff 50%)"></button><button class="sw" data-p="bleu" aria-label="Palette bleu" style="--c:#1d46c8"></button><button class="sw" data-p="bordeaux" aria-label="Palette bordeaux" style="--c:#7a1f36"></button></div>
 <div class="seg" id="thm"><button data-t="light">clair</button><button data-t="dark">sombre</button></div>

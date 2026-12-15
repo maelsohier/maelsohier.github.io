@@ -12,6 +12,7 @@ const projets = defineCollection({
   schema: z.object({
     code: texte('code'),
     titre: texte('titre'),
+    nom: texte('nom'),
     description: texte('description'),
     tags: texte('tags'),
     fichier: texte('fichier'),

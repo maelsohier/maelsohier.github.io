@@ -1,4 +1,5 @@
 ---
-// Pied de page.
+// Pied de page. haut : cible du lien « Haut de page » (#accueil sur l'accueil, # ailleurs).
+const { haut = '#accueil' } = Astro.props;
 ---
-<footer class="m"><p><span>&gt;_ Maël Sohier</span><span>© 2026 Maël Sohier</span><a class="lk" href="#accueil">↑ Haut de page</a></p></footer>
+<footer class="m"><p><span>&gt;_ Maël Sohier</span><span>© 2026 Maël Sohier</span><a class="lk" href={haut}>↑ Haut de page</a></p></footer>

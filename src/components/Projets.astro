@@ -6,11 +6,11 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.code.loca
 const n = projets.length, s = n > 1 ? 's' : '';
 const fictifs = n > 0 && projets.every((p) => p.data.fictif);
 ---
-<!-- EDIT:projets — un fichier .md par projet dans src/content/projets/ (copie un fichier pour en ajouter) : code, titre, description, tags, fichier, puis le dessin ASCII sous la ligne --- -->
+<!-- EDIT:projets — un fichier .md par projet dans src/content/projets/ (copie un fichier pour en ajouter) : en-tête, dessin ASCII entre ``` ```, puis le texte de la page du projet -->
 <section class="sx" id="projets">
 <p class="m">[projet] index · {n} projet{s}{fictifs ? ` fictif${s} pour la maquette` : ''}</p>
 <ul class="ix">
 {projets.map((p) => (
-<li class="rw"><span class="m">{p.data.code}</span><div><h2>{p.data.titre}</h2><p class="mut">{p.data.description}{p.data.lien && <Fragment> <a class="pk" href={p.data.lien} target="_blank" rel="noopener">{p.data.lienTexte}&nbsp;↗</a></Fragment>}</p></div><span class="m">{p.data.tags}</span><span class="m">{p.data.fichier}</span><pre class="g">{dessin(p)}</pre></li>
+<li class="rw"><span class="m">{p.data.code}</span><div><h2>{p.data.titre}</h2><p class="mut">{p.data.description} <a class="pk" href={`/projets/${p.id}/`}>voir le projet&nbsp;→</a></p></div><span class="m">{p.data.tags}</span><span class="m">{p.data.fichier}</span><pre class="g">{dessin(p)}</pre></li>
 ))}
 </ul></section>

@@ -295,3 +295,5 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 .cln{display:block;overflow:hidden;white-space:nowrap;padding:.1em .04em .14em 0;margin:-.1em 0 -.14em}.cln>span{display:block}
 /* page trail, mobile : la barre du haut tient sur 2 lignes, le lien « retour » et le titre passent en dessous */
 @media (max-width:760px){.tst{top:calc(env(safe-area-inset-top,0px) + 94px);height:calc(100vh - 102px);height:calc(100svh - 102px)}#t3lab .tin{top:calc(env(safe-area-inset-top,0px) + 168px)}}
+.pk{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;transition:color .3s,text-decoration-color .3s}
+.pk:hover,.pk:focus-visible{color:var(--acc);text-decoration-color:currentColor}

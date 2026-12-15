@@ -16,6 +16,9 @@ const projets = defineCollection({
     tags: texte('tags'),
     fichier: texte('fichier'),
     fictif: z.boolean({ error: 'fictif : écris true ou false' }).default(false),
+    // Facultatif : lien affiché à la fin de la description (rapport, code…). Adresse complète https://… ou fichier du site (/documents/…).
+    lien: z.string().regex(/^(https?:\/\/|\/)\S+$/, { error: 'lien : adresse complète https://… ou fichier du site commençant par /' }).optional(),
+    lienTexte: z.string().min(1).default('voir'),
   }),
 });
 
@@ -40,12 +43,12 @@ const photos = defineCollection({
   }),
 });
 
-// Réseaux et e-mail : "" tant que le lien n'existe pas (bouton grisé).
+// Réseaux, e-mail et CV : "" tant que le lien n'existe pas (bouton grisé).
 const liens = defineCollection({
   loader: file('src/content/liens.yaml'),
   schema: z.object({
-    url: z.string().refine((v) => v === '' || /^https?:\/\/\S+$/.test(v) || /^(mailto:)?[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), {
-      error: 'url : laisse "" ou écris une adresse complète https://… (pour email : ton@adresse.fr)',
+    url: z.string().refine((v) => v === '' || /^https?:\/\/\S+$/.test(v) || /^\/\S+$/.test(v) || /^(mailto:)?[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), {
+      error: 'url : laisse "" ou écris une adresse complète https://…, un fichier du site /documents/… (pour email : ton@adresse.fr)',
     }),
   }),
 });

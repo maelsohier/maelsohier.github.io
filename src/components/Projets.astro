@@ -11,6 +11,6 @@ const fictifs = n > 0 && projets.every((p) => p.data.fictif);
 <p class="m">[projet] index · {n} projet{s}{fictifs ? ` fictif${s} pour la maquette` : ''}</p>
 <ul class="ix">
 {projets.map((p) => (
-<li class="rw"><span class="m">{p.data.code}</span><div><h2>{p.data.titre}</h2><p class="mut">{p.data.description}</p></div><span class="m">{p.data.tags}</span><span class="m">{p.data.fichier}</span><pre class="g">{dessin(p)}</pre></li>
+<li class="rw"><span class="m">{p.data.code}</span><div><h2>{p.data.titre}</h2><p class="mut">{p.data.description}{p.data.lien && <Fragment> <a class="pk" href={p.data.lien} target="_blank" rel="noopener">{p.data.lienTexte}&nbsp;↗</a></Fragment>}</p></div><span class="m">{p.data.tags}</span><span class="m">{p.data.fichier}</span><pre class="g">{dessin(p)}</pre></li>
 ))}
 </ul></section>

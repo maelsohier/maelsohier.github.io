@@ -1,11 +1,14 @@
-# Réseaux et e-mail de la section contact.
+# Réseaux, CV et e-mail de la section contact (repris de l'ancien portfolio).
 # Laisse url vide ("") tant que le lien n'existe pas : le bouton reste grisé.
-# Exemples : url: "https://www.linkedin.com/in/ton-profil"   ·   pour l'e-mail : url: "ton@adresse.fr"
+# Exemples : url: "https://www.instagram.com/ton-compte"   ·   pour l'e-mail : url: "ton@adresse.fr"
+# Fichier du site : dépose-le dans public/documents/ et écris url: "/documents/nom-du-fichier.pdf"
 linkedin:
-  url: ""
+  url: "https://www.linkedin.com/in/ma%C3%ABl-sohier-851436328/"
 instagram:
   url: ""
 github:
-  url: ""
+  url: "https://github.com/maelsohier"
+cv:
+  url: "/documents/CV_Mael_SOHIER_EN_v6.pdf"
 email:
-  url: ""
+  url: "mael.sohier@gmail.com"

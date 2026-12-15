@@ -357,3 +357,5 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 .yt-n{color:#8a8a8a;background:#0b0b0b;padding:0 6px}
 @media (max-width:760px){.gl{grid-template-columns:1fr}.gl-v{position:static;width:min(100%,420px);margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.yt-bits span{animation:none}}
+/* Encadrés (cartes d'études, cadre du dessin des projets) : verre dépoli, le terrain reste visible derrière sans gêner la lecture. */
+.cd,.stg .pl{background:color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}

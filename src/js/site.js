@@ -49,7 +49,8 @@ document.addEventListener('pointerleave',function(){px=py=-999;dirty=1});
 set('palette',recall('palette',['mono','bleu','bordeaux'])||R.getAttribute('data-palette'));
 set('theme',recall('theme',['light','dark'])||'dark');
 var sv=null,lh=location.hash,boot=1; /* boot : premier routage, au chargement de la page */
-function jump(y){if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})}
+/* jump : Lenis garde en mémoire la hauteur de la page ; elle change entre l'accueil et la page trail, on la remesure avant de sauter (sinon le retour est bloqué à la hauteur de la page trail) */
+function jump(y){if(window.__lenis){window.__lenis.resize();window.__lenis.scrollTo(y,{immediate:true,force:true})}else scrollTo({top:y,behavior:'instant'})}
 var home=document.getElementById('home'),tv=document.getElementById('trailv'),pal=document.getElementById('pal'),trr=document.getElementById('tr'),inT=false,cur,ok=0,gp,ep,hd,L,cp=[],CPS=[.2,.5,.82];
 function init(){ok=1;gp=document.getElementById('gp');ep=document.getElementById('ep');hd=document.getElementById('hd');L=gp.getTotalLength();
 var d='',N=140,i,pt,sv=document.getElementById('cts'),NS='http://www.w3.org/2000/svg';

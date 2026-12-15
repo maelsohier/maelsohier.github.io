@@ -5,7 +5,7 @@ import '../style.css';
 interface Props { titre?: string; lang?: string; accueil?: boolean; description?: string }
 const { titre = 'Maël Sohier — Portfolio', lang = 'fr', accueil = true, description } = Astro.props;
 ---
-<html lang={lang} data-palette="bordeaux" data-theme="dark" data-page={accueil ? 'accueil' : 'sous'}>
+<html lang={lang} data-palette="mono" data-theme="dark" data-page={accueil ? 'accueil' : 'sous'}>
 <head>
 <!--
   PORTFOLIO MAËL SOHIER — projet Astro : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).

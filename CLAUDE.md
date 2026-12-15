@@ -6,17 +6,19 @@ Refonte de `maelsohier.github.io`. ASCII = langage d'illustration (pas un faux t
 - Réponds en **français**. Maël donne la direction. **Demande avant de changer** ce qui est listé en « Décisions ».
 - Rendu **professionnel**, jamais « généré par IA » ni « fait par un débutant » : une idée forte par partie, finitions soignées, pas d'effets gadgets.
 - **N'invente rien** sur son parcours (libellés `[formation]`, `[projet]`, `[à compléter]`). Ne génère **jamais** de visage ; ne modifie pas le portrait.
-- **Teste dans un vrai navigateur** avant de dire que c'est fini (`npm run dev`, puis http://localhost:5173 ; et le site final : `npm run build && npm run preview`, http://localhost:4173), en clair et en sombre, desktop et mobile. Dis ce que tu as vérifié.
+- **Teste dans un vrai navigateur** avant de dire que c'est fini (`npm run dev`, puis http://localhost:4321 ; et le site final : `npm run build && npm run preview`, même adresse), en clair et en sombre, desktop et mobile. Dis ce que tu as vérifié.
 - Améliorations ciblées, pas de réécriture complète. Une proposition cohérente, une seule question à la fin.
 
-## Fichiers (projet Vite, migré déc. 2026)
-- `npm install` une fois, puis `npm run dev` (aperçu qui se recharge seul), `npm run build` (site final dans `dist/`, à ne jamais éditer), `npm run preview` (sert `dist/`).
-- `index.html` : le contenu (HTML de toutes les parties) + le petit script anti-flash du thème, qui doit rester dans `<head>`. Cherche **`EDIT:`** : chaque endroit à remplir est annoté.
+## Fichiers (projet Astro, migré déc. 2026)
+- `npm install` une fois, puis `npm run dev` (aperçu qui se recharge seul), `npm run build` (site final dans `dist/`, à ne jamais éditer), `npm run preview` (sert `dist/`). Astro 7 lance `dev`/`preview` en arrière-plan : `npx astro dev stop` / `npx astro preview stop` pour les arrêter.
+- `src/pages/index.astro` assemble la page ; `src/layouts/Base.astro` contient `<head>` (avec le petit script anti-flash du thème, `is:inline`, qui doit y rester) et charge `src/main.js`.
+- `src/components/` : une partie par fichier (Porte, EnTete, Accueil, Cursus, Projets, Photo, APropos, LienTrail, Contact, PiedDePage, PageTrail). Cherche **`EDIT:`** : chaque endroit à remplir est annoté.
+- **Contenu** dans `src/content/` (champs vérifiés par `src/content.config.js`, erreurs en français) : `projets/*.md` et `cursus/*.md` (un fichier par élément, dessin ASCII sous l'en-tête, relu tel quel par `src/lib/dessin.js` pour garder les espaces), `photos.yaml`, `liens.yaml` (url vide = bouton grisé). Le titre « N projets fictifs » se calcule seul (`fictif: true`).
+- `src/assets/photos/` : `01.jpg` et `02.jpg` (copies de travail, originaux dans `../archives/photos-originaux/`), déclinées en WebP à 6 largeurs par `astro:assets` ; `03.jpg` à `06.jpg` manquantes (un cadre l'explique, la construction le signale).
 - `src/style.css` : tout le CSS. `src/assets/portrait.png` : le portrait ASCII (utilisé comme masque CSS, ne pas le modifier).
 - `src/main.js` charge, dans l'ordre : `src/js/site.js` (cœur : terrain, thème, page trail 2D, trace, carrousel, porte… parties qui partagent des variables), `projets.js`, `pellicule.js`, `animations.js`, `defilement.js`, puis `trail3d.js` à part (Three.js, chargé après le reste). `src/js/gsap.js` enregistre ScrollTrigger une seule fois : importer GSAP depuis ce fichier.
 - Les parties communiquent par quelques variables globales (`window.__th`, `__lenis`, `__smp`, `__trailPts`, `__trail3d`, `__lh`) et l'événement `trail-ready`.
-- `public/photos/` : `01.jpg` et `02.jpg` (copies web optimisées, originaux dans `../archives/photos-originaux/`) ; `03.jpg` à `06.jpg` manquantes (un cadre explique la photo manquante). Anciennes versions : `../archives/versions/`.
-- `docs/` : maquettes Figma de Maël (3 palettes), image source du portrait, captures du rendu 3D validé.
+- `docs/` : maquettes Figma de Maël (3 palettes), image source du portrait, captures du rendu 3D validé. Anciennes versions : `../archives/versions/`.
 
 ## Décisions (ne pas changer sans demande)
 - **Style** : très grand nom ; titres Inter 800 contre annotations JetBrains Mono ; libellés `[ … ]`, chemins `~/portfolio > …`.
@@ -32,12 +34,13 @@ Refonte de `maelsohier.github.io`. ASCII = langage d'illustration (pas un faux t
 - **Repères UX validés** : bouton « contact » fixe dans le menu ; erreurs qui expliquent la cause ; position conservée au retour de la page trail ; choix sélectionnés évidents (bordure + coche) ; lignes courtes. Futurs champs de formulaire : libellé **au-dessus**, erreurs explicites.
 
 ## Librairies (npm, versions figées dans `package.json`)
-Vite 8.4.4 (outil de développement), GSAP 3.15.1 + ScrollTrigger (apparitions, inertie de la trace), Lenis 1.3.30 (défilement fluide, synchronisé avec ScrollTrigger, démarre après la porte), Three.js 0.187.0 (relief 3D, fichier séparé chargé après le reste). Elles sont intégrées au site construit : plus de CDN. Tout respecte `prefers-reduced-motion`. Les polices viennent encore de Google Fonts.
-**Feuille de route (validée le 15 déc. 2026)** : Vite ✓ → **Astro** → lettres « MAËL » en 3D sur l'accueil. La mise en ligne devra publier `dist/` (GitHub Action), à régler après Astro.
+Astro 7.5.1 (outil de construction, inclut Vite ; demande Node ≥ 22.23.4), GSAP 3.15.1 + ScrollTrigger (apparitions, inertie de la trace), Lenis 1.3.30 (défilement fluide, synchronisé avec ScrollTrigger, démarre après la porte), Three.js 0.187.0 (relief 3D, fichier séparé chargé après le reste). Elles sont intégrées au site construit : plus de CDN. Tout respecte `prefers-reduced-motion`. Les polices viennent encore de Google Fonts.
+**Feuille de route (validée le 15 déc. 2026)** : Vite ✓ → Astro ✓ → **lettres** « MAËL » en 3D sur l'accueil. La mise en ligne devra publier `dist/` (GitHub Action), à régler après Astro.
 
 ## Pièges
-- Ne jamais enregistrer la page depuis un navigateur ou un hébergeur (Cloudflare injecte `cdn-cgi`, `rocket-loader`, `type="…-text/javascript"` qui **cassent le JS**). Éditer les sources (`index.html`, `src/`), jamais `dist/`.
+- Ne jamais enregistrer la page depuis un navigateur ou un hébergeur (Cloudflare injecte `cdn-cgi`, `rocket-loader`, `type="…-text/javascript"` qui **cassent le JS**). Éditer les sources (`src/`), jamais `dist/`.
 - Les fichiers de `src/js/` sont des modules : mode strict (toute variable doit être déclarée).
+- `compressHTML: false` (astro.config.mjs) garde les espaces entre balises : le rendu en dépend.
 - Lenis garde la hauteur de la page en mémoire : après un changement de hauteur brutal (accueil ↔ page trail), passer par `jump()` (qui appelle `__lenis.resize()`), sinon le défilement est bloqué à l'ancienne hauteur.
 - Le relief (`th()`) est compressé en douceur : ne pas réintroduire d'écrêtage, sinon les zones plates s'affichent en aplats gris.
 

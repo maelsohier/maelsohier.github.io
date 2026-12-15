@@ -3,7 +3,7 @@
 const { racine = '' } = Astro.props;
 ---
 <header>
-<a class="logo" href={`${racine}#accueil`}><i>&gt;_</i>mael.sohier</a>
+<div class="brand"><a class="logo" href={`${racine}#accueil`}><i>&gt;_</i>mael.sohier</a><span class="wip m" title="Le site est en construction : des contenus arrivent.">en construction<i aria-hidden="true"></i></span></div>
 <nav class="m"><a class="lk" href={`${racine}#formation`}>études</a>&nbsp; <a class="lk" href={`${racine}#experiences`}>expériences</a>&nbsp; <a class="lk" href={`${racine}#projets`}>projets</a>&nbsp; <a class="lk" href={`${racine}#photo`}>photo</a>&nbsp; <a class="lk" href={`${racine}#apropos`}>à propos</a>&nbsp; <a class="lk" href={`${racine}#trail`}>trail</a>&nbsp; <a class="lk cta" href={`${racine}#contact`}>contact</a></nav>
 <div class="ctl">
 <div class="seg" id="pal"><button class="sw" data-p="mono" aria-label="Palette monochrome" style="--c:linear-gradient(135deg,#0e0e0e 50%,#fff 50%)"></button><button class="sw" data-p="bleu" aria-label="Palette bleu" style="--c:#1d46c8"></button><button class="sw" data-p="bordeaux" aria-label="Palette bordeaux" style="--c:#7a1f36"></button></div>

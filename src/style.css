@@ -359,3 +359,10 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 @media (prefers-reduced-motion:reduce){.yt-bits span{animation:none}}
 /* Encadrés (cartes d'études, cadre du dessin des projets) : verre dépoli, le terrain reste visible derrière sans gêner la lecture. */
 .cd,.stg .pl{background:color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+/* Mention « en construction » à côté du logo (toutes les pages) : étiquette en pointillés, curseur qui clignote. */
+.brand{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.wip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px dashed var(--acc);color:var(--acc);font-size:11px;line-height:1.5;white-space:nowrap;vertical-align:middle;text-shadow:none}
+.wip i{display:inline-block;width:6px;height:11px;background:currentColor;animation:wipc 1.1s steps(1) infinite}
+@keyframes wipc{50%{opacity:0}}
+@media (max-width:760px){nav.m{font-size:0}.brand{flex-direction:column;align-items:flex-start}.wip{font-size:10px;padding:1px 6px}}
+@media (prefers-reduced-motion:reduce){.wip i{animation:none}}

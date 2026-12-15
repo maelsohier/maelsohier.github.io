@@ -1,0 +1,47 @@
+---
+// Page en anglais (/english/) : présentation, vidéo YouTube, CV en anglais. Textes repris de l'ancienne page english-profile.html.
+// EDIT:english — textes ci-dessous ; vidéo : identifiant YouTube (la partie après « v= » ou « embed/ ») ; CV : src/content/liens.yaml (cv_en).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+const video = '8GoD-ftMX7o';
+const cv = (await getCollection('liens')).find((e) => e.id === 'cv_en')?.data.url ?? '';
+---
+<Base titre="English profile — Maël Sohier" lang="en" description="Maël Sohier — English profile: video and resume." accueil={false}>
+<EnTete racine="/" autre={{ href: '/', label: 'FR', lang: 'fr' }} />
+<main class="en">
+<p class="m">~/portfolio &gt; english</p>
+<h1>English profile</h1>
+<p class="en-s">Showcasing my international communication skills.</p>
+<section class="en-b" aria-labelledby="en-video">
+<p class="m">[video] data-transmission.mp4</p>
+<h2 id="en-video">Video</h2>
+<p>Here is a short video where I explain, in a tutorial, what data transmission is.</p>
+<div class="yt" data-id={video}>
+<button type="button" class="yt-b" aria-label="Play the video (loads YouTube)"><span class="m">[ ▶ play ]</span><span class="m yt-n">the video loads from YouTube when you press play</span></button>
+</div>
+<p class="m"><a class="lk" href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener">watch on YouTube ↗</a></p>
+</section>
+<section class="en-b" aria-labelledby="en-cv">
+<p class="m">[resume] cv_en.pdf</p>
+<h2 id="en-cv">English resume</h2>
+<p>Want to know more about my technical skills and experiences? Feel free to download my resume.</p>
+{cv ? <a class="btn" href={cv} target="_blank" rel="noopener">Download my resume (PDF) ↗</a> : <p class="m">[ resume coming soon ]</p>}
+</section>
+</main>
+<PiedDePage haut="#" />
+</Base>
+<script>
+// La vidéo YouTube (youtube-nocookie) n'est chargée qu'au clic : rien n'est demandé à YouTube avant.
+document.querySelectorAll('.yt').forEach((box) => {
+  box.querySelector('button')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1`;
+    f.title = 'Video: what is data transmission';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
+});
+</script>

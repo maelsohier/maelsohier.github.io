@@ -1,4 +1,4 @@
-# Réseaux, CV et e-mail de la section contact (repris de l'ancien portfolio).
+# Réseaux, e-mail et CV de la section contact (repris de l'ancien portfolio). cv_en sert aussi sur la page /english/.
 # Laisse url vide ("") tant que le lien n'existe pas : le bouton reste grisé.
 # Exemples : url: "https://www.instagram.com/ton-compte"   ·   pour l'e-mail : url: "ton@adresse.fr"
 # Fichier du site : dépose-le dans public/documents/ et écris url: "/documents/nom-du-fichier.pdf"
@@ -8,7 +8,9 @@ instagram:
   url: ""
 github:
   url: "https://github.com/maelsohier"
-cv:
+cv_fr:
+  url: ""   # dépose le PDF dans public/documents/ puis écris "/documents/nom-du-fichier.pdf"
+cv_en:
   url: "/documents/CV_Mael_SOHIER_EN_v6.pdf"
 email:
   url: "mael.sohier@gmail.com"

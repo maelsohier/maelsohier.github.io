@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger } from './gsap.js';
 (function(){
 var R=document.documentElement,cv=document.getElementById('f'),cx=cv.getContext('2d'),
 W,H,CW,CH,cols,rows,col={},px=-999,py=-999,lx=-999,ly=-999,dirty=1,last=0,
-rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q,.sh>div,#projets .m,#projets h2,#projets p,#rv,.ab>p.m,.kv,#contact>p,#contact>h2'));
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q')); /* seuls le nom, le portrait et l'aperçu du trail creusent le terrain ; les blocs de texte le laissent visible derrière eux */
 function hs(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
 function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
 return hs(xi,yi)*(1-u)*(1-v)+hs(xi+1,yi)*u*(1-v)+hs(xi,yi+1)*(1-u)*v+hs(xi+1,yi+1)*u*v}
@@ -18,20 +18,23 @@ cx.setTransform(d,0,0,d,0,0);cx.font='11px "JetBrains Mono",ui-monospace,Menlo,m
 function cols_(){var s=getComputedStyle(R);col.fg=s.getPropertyValue('--fg').trim();col.acc=s.getPropertyValue('--acc').trim();dirty=1}
 function draw(t){
 cx.clearRect(0,0,W,H);
-/* zones creusées : seulement celles visibles à l'écran */
-var rc=qs.map(function(e){var r=e.getBoundingClientRect();return[r.left-CW,r.top-CH,r.right+CW,r.bottom+CH,r.height]}).filter(function(q){return q[4]&&q[3]>0&&q[1]<H});
+/* zones creusées (seulement celles visibles) : bord en « rivage » ondulé qui bouge lentement, au lieu d'un rectangle net */
+var M=CW*11,rc=qs.map(function(e){var r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom,r.height]}).filter(function(q){return q[4]&&q[3]+M>0&&q[1]-M<H});
 var sy=scrollY*.4,tt=rm?0:t*.00002;
 if(px<-900){lx=px;ly=py}else{lx+=(px-lx)*.15;ly+=(py-ly)*.15;if(Math.abs(px-lx)+Math.abs(py-ly)>2)dirty=1}
 for(var r=0;r<rows;r++){var y=r*CH;
-for(var c=0;c<cols;c++){var x=c*CW,k=0,i,q;
-for(i=0;i<rc.length;i++){q=rc[i];if(x>q[0]&&x<q[2]&&y>q[1]&&y<q[3]){k=1;break}}
-if(k)continue;
+for(var c=0;c<cols;c++){var x=c*CW,i,q,dd=1e9,fa=1;
+for(i=0;i<rc.length;i++){q=rc[i];var ex=Math.max(q[0]-x,0,x-q[2]),ey=Math.max(q[1]-y,0,y-q[3]);if(ex<M&&ey<M){ex=Math.sqrt(ex*ex+ey*ey);if(ex<dd)dd=ex}}
+if(dd<M){var e=Math.max(CW*.5,CW*4.2+(vn(x*.0085+tt*40,(y+sy)*.0085-tt*28)-.5)*CW*9+(vn(x*.03,(y+sy)*.03+tt*60)-.5)*CW*2.5);
+if(dd<e)continue;
+if(dd<e+CH*.7){if((c*7+r*3)%5<3){cx.globalAlpha=.55;cx.fillStyle=col.acc;cx.fillText('~',x,y)}continue}
+fa=Math.min(1,(dd-e)/(CW*4))}
 var v=ht(x*.0042+tt,(y+sy)*.0042+tt*.7),dx=x-lx,dy=y-ly,b=Math.exp(-(dx*dx+dy*dy)/32000);
 v+=b*.28;
 var lv=v*13,fr=lv-Math.floor(lv),mj=Math.floor(lv)%4===0,ch,a;
 if(fr<.17){ch=mj?'#':'+';a=mj?.5:.2}else if(fr<.3){ch='.';a=.15}else continue;
 if(b>.15)a=Math.min(1,a+b*.6);
-cx.globalAlpha=a;cx.fillStyle=(mj||b>.15)?col.acc:col.fg;cx.fillText(ch,x,y)}}
+cx.globalAlpha=a*fa;cx.fillStyle=(mj||b>.15)?col.acc:col.fg;cx.fillText(ch,x,y)}}
 cx.globalAlpha=1}
 function loop(t){requestAnimationFrame(loop);if(cv.hidden)return;if(!dirty&&(rm||t-last<90))return;last=t;dirty=0;draw(t)}
 function set(k,v){R.setAttribute('data-'+k,v);

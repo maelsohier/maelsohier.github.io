@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger } from './gsap.js';
 (function(){
 var R=document.documentElement,cv=document.getElementById('f'),cx=cv.getContext('2d'),
 W,H,CW,CH,cols,rows,col={},px=-999,py=-999,lx=-999,ly=-999,dirty=1,last=0,
-rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q,.sh>div,#experiences .je,#projets .m,#projets h2,#projets p,#rv,.ab>p.m,.kv,#contact>p,#contact>h2'));
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches,qs=[].slice.call(document.querySelectorAll('.q,.sh>div,#projets .m,#projets h2,#projets p,#rv,.ab>p.m,.kv,#contact>p,#contact>h2'));
 function hs(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
 function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
 return hs(xi,yi)*(1-u)*(1-v)+hs(xi+1,yi)*u*(1-v)+hs(xi,yi+1)*(1-u)*v+hs(xi+1,yi+1)*u*v}

@@ -12,7 +12,7 @@ var H0=document.documentElement;
 if(H0.classList.contains('gating')){var mo=new MutationObserver(function(){if(!H0.classList.contains('gating')){mo.disconnect();heroIn()}});mo.observe(H0,{attributes:true,attributeFilter:['class']})}else heroIn();
 gsap.to('.portrait',{yPercent:-7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 /* apparitions au défilement (une seule fois) */
-[['#formation .cd','#formation'],['#experiences .je','#experiences'],['#projets .rw','#projets'],['#photo .fr','#photo'],['.ab .kv span','.ab']].forEach(function(g){
+[['#formation .cd','#formation'],['#experiences .je','#experiences'],['#projets .rw','#projets'],['#photo .fr','#photo'],['.ab .kv span','.ab'],['#english .gl-b','#english']].forEach(function(g){
 var els=gsap.utils.toArray(g[0]);if(!els.length)return;
 gsap.from(els,{opacity:0,y:36,duration:.9,ease:E,stagger:.09,scrollTrigger:{trigger:g[1],start:'top 82%',once:true}})});
 gsap.utils.toArray('.sh h2').forEach(function(h){gsap.from(h,{opacity:0,y:40,duration:1,ease:E,scrollTrigger:{trigger:h,start:'top 90%',once:true}})});

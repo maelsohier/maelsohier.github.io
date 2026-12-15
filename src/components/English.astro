@@ -1,37 +1,33 @@
 ---
-// Page en anglais (/english/) : présentation, vidéo YouTube, CV en anglais. Textes repris de l'ancienne page english-profile.html.
-// EDIT:english — textes ci-dessous ; vidéo : identifiant YouTube (la partie après « v= » ou « embed/ ») ; CV : src/content/liens.yaml (cv_en).
+// English (#english) : partie dédiée à l'anglais — globe en trame de points (src/js/globe.js), vidéo YouTube chargée au clic, CV en anglais.
+// EDIT:english — textes ci-dessous (en anglais) ; video = identifiant YouTube (après « v= ») ; CV : src/content/liens.yaml (cv_en).
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import EnTete from '../components/EnTete.astro';
-import PiedDePage from '../components/PiedDePage.astro';
 const video = '8GoD-ftMX7o';
 const cv = (await getCollection('liens')).find((e) => e.id === 'cv_en')?.data.url ?? '';
+const bits = '01001000 01100101 01101100 01101100 01101111 00100000 01110111 01101111 01110010 01101100 01100100 ';
 ---
-<Base titre="English profile — Maël Sohier" lang="en" description="Maël Sohier — English profile: video and resume." accueil={false}>
-<EnTete racine="/" autre={{ href: '/', label: 'FR', lang: 'fr' }} />
-<main class="en">
-<p class="m">~/portfolio &gt; english</p>
-<h1>English profile</h1>
-<p class="en-s">Showcasing my international communication skills.</p>
-<section class="en-b" aria-labelledby="en-video">
-<p class="m">[video] data-transmission.mp4</p>
-<h2 id="en-video">Video</h2>
+<section class="sx gl" id="english" lang="en">
+<div class="gl-v" aria-hidden="true"><canvas id="globe"></canvas><p class="m"><span>[ earth.txt ]</span><span>48.73°N · 3.46°W</span></p></div>
+<div class="gl-t">
+<p class="m">[english] international profile</p>
+<h2>English profile</h2>
+<p class="gl-s">Showcasing my international communication skills.</p>
+<div class="gl-b">
+<p class="m">[video] data-transmission</p>
 <p>Here is a short video where I explain, in a tutorial, what data transmission is.</p>
 <div class="yt" data-id={video}>
-<button type="button" class="yt-b" aria-label="Play the video (loads YouTube)"><span class="m">[ ▶ play ]</span><span class="m yt-n">the video loads from YouTube when you press play</span></button>
+<div class="yt-bits" aria-hidden="true"><span>{bits.repeat(4)}</span><span>{bits.repeat(4)}</span><span>{bits.repeat(4)}</span></div>
+<button type="button" class="yt-b" aria-label="Play the video (loads YouTube)"><span class="m">[ ▶ play ]</span><span class="m yt-n">loads from YouTube when you press play</span></button>
 </div>
 <p class="m"><a class="lk" href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener">watch on YouTube ↗</a></p>
-</section>
-<section class="en-b" aria-labelledby="en-cv">
+</div>
+<div class="gl-b">
 <p class="m">[resume] cv_en.pdf</p>
-<h2 id="en-cv">English resume</h2>
 <p>Want to know more about my technical skills and experiences? Feel free to download my resume.</p>
 {cv ? <a class="btn" href={cv} target="_blank" rel="noopener">Download my resume (PDF) ↗</a> : <p class="m">[ resume coming soon ]</p>}
+</div>
+</div>
 </section>
-</main>
-<PiedDePage haut="#" />
-</Base>
 <script>
 // La vidéo YouTube (youtube-nocookie) n'est chargée qu'au clic : rien n'est demandé à YouTube avant.
 document.querySelectorAll('.yt').forEach((box) => {

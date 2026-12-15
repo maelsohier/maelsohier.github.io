@@ -1,4 +1,4 @@
-/* Pages secondaires (projets, english) : palettes et clair/sombre, mémorisés comme sur l'accueil. Pas de porte, pas de terrain ni d'animations. */
+/* Pages secondaires (projets) : palettes et clair/sombre, mémorisés comme sur l'accueil. Pas de porte, pas de terrain ni d'animations. */
 (function(){
 var R=document.documentElement;
 function set(k,v){R.setAttribute('data-'+k,v);

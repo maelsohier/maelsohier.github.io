@@ -1,0 +1,30 @@
+---
+// Mise en page commune : <head> (commentaire d'orientation, script anti-flash du thème, polices) et chargement des scripts.
+import '../style.css';
+---
+<html lang="fr" data-palette="bordeaux" data-theme="dark">
+<head>
+<!--
+  PORTFOLIO MAËL SOHIER — projet Astro : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
+  1. Jetons de couleur : 3 palettes × clair/sombre (data-palette / data-theme sur <html>) + palette « trail » verte.
+  2. Terrain ASCII : <canvas id="f"> (courbes de niveau, creusé autour des éléments .q).
+  3. Trace de la page principale : <svg id="mt">, calculée depuis la position des blocs .b (escalier) et dessinée au défilement.
+  4. Page trail : vue #trailv affichée sur l’URL #trail ; la trace (#gp) et le profil (#ep) suivent le défilement.
+  PHOTOS : dépose 01.jpg, 02.jpg… dans public/photos/ (voir la section #photo).
+  Cherche « EDIT: » dans ce fichier pour retrouver chaque endroit à remplir.
+  À COMPLÉTER : formation, alternance, textes des projets, description trail, adresse e-mail, vraie trace GPS (path #gp).
+-->
+<meta charset="utf-8">
+<title>Maël Sohier — Portfolio</title>
+<meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Le trail s’ouvre sur une page à part, en vert, où une trace se dessine au fil du défilement. Trois palettes, clair et sombre. Maquette provisoire.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script is:inline>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g)h.classList.add("gating");
+/* thème et palette mémorisés appliqués avant le premier affichage (pas de flash) ; sombre par défaut */
+[["theme",/^(light|dark)$/],["palette",/^(mono|bleu|bordeaux)$/]].forEach(function(k){try{var v=localStorage.getItem("ms-"+k[0]);if(k[1].test(v))h.setAttribute("data-"+k[0],v)}catch(e){}})})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<slot />
+<script>import '../main.js';</script>
+</body>
+</html>

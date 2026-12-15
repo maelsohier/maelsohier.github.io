@@ -22,13 +22,27 @@ const projets = defineCollection({
   }),
 });
 
-// Un fichier .md par carte du cursus, triées par nom de fichier.
-const cursus = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/cursus' }),
+// Études : un fichier .md par carte du carrousel, triées par nom de fichier.
+const etudes = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/etudes' }),
   schema: z.object({
     etiquette: texte('etiquette'),
     titre: texte('titre'),
     lieu: texte('lieu'),
+  }),
+});
+
+// Expériences (alternance, stage), dans l'ordre du fichier.
+const experiences = defineCollection({
+  loader: file('src/content/experiences.yaml'),
+  schema: z.object({
+    type: z.enum(['alternance', 'stage'], { error: 'type : écris alternance ou stage' }),
+    periode: texte('periode'),
+    poste: texte('poste'),
+    entreprise: texte('entreprise'),
+    lieu: texte('lieu'),
+    description: z.string().optional(),
+    en_cours: z.boolean({ error: 'en_cours : écris true ou false' }).default(false),
   }),
 });
 
@@ -53,4 +67,4 @@ const liens = defineCollection({
   }),
 });
 
-export const collections = { projets, cursus, photos, liens };
+export const collections = { projets, etudes, experiences, photos, liens };

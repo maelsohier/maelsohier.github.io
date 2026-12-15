@@ -1,0 +1,14 @@
+---
+// Expériences (#experiences) : journal, du plus récent au plus ancien. Contenu : src/content/experiences.yaml.
+import { getCollection } from 'astro:content';
+const lignes = (await getCollection('experiences')).sort((a, b) => a.id.localeCompare(b.id));
+---
+<!-- EDIT:experiences — une entrée par expérience dans src/content/experiences.yaml (type alternance ou stage, période, poste, entreprise, lieu) -->
+<section class="sx xp" id="experiences">
+<div class="sh"><div><p class="m">[expériences] journal</p><h2>Expériences</h2></div><p class="m">~/parcours &gt; git log</p></div>
+<ol class="jr">
+{lignes.map((e) => (
+<li class="je"><div class="jh"><span class:list={['jt', e.data.type]}>{e.data.type}</span><span class="m">{e.data.periode}</span>{e.data.en_cours && <span class="m jn">en cours</span>}</div><h3>{e.data.poste}</h3><p class="mut">{e.data.entreprise} · {e.data.lieu}</p>{e.data.description && <p class="jx">{e.data.description}</p>}</li>
+))}
+</ol>
+</section>

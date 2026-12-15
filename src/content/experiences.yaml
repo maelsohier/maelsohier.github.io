@@ -1,0 +1,27 @@
+# Expériences professionnelles (journal), du plus récent au plus ancien.
+# id : un numéro puis un nom court (01-…, 02-…) ; l'ordre d'affichage suit ce numéro.
+# type     : alternance ou stage (le repère en tête de ligne)
+# periode  : texte libre, ex. "depuis sept. 2026", "2025 – août 2026", "2025 · 10 semaines"
+# poste, entreprise, lieu : obligatoires ; description : une phrase, facultative
+# en_cours : true pour l'expérience actuelle (affiche « en cours »)
+- id: 01-orange-business
+  type: alternance
+  periode: depuis sept. 2026
+  poste: Expert Solutions Réseaux & Télécoms
+  entreprise: Orange Business
+  lieu: Lannion
+  en_cours: true
+- id: 02-acces-reseaux-informatiques
+  type: alternance
+  periode: 2025 – août 2026
+  poste: Administrateur réseaux et systèmes
+  entreprise: Accès Réseaux Informatiques
+  lieu: Lamballe
+  description: Solutions de sécurité, gestion de l'infrastructure réseau, maintenance des systèmes et support aux utilisateurs.
+- id: 03-caf-cotes-darmor
+  type: stage
+  periode: 2025 · 10 semaines
+  poste: Stage au service informatique
+  entreprise: CAF des Côtes-d'Armor
+  lieu: Saint-Brieuc
+  description: Maintenance informatique et assurance qualité des services numériques.

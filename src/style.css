@@ -297,3 +297,18 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 @media (max-width:760px){.tst{top:calc(env(safe-area-inset-top,0px) + 94px);height:calc(100vh - 102px);height:calc(100svh - 102px)}#t3lab .tin{top:calc(env(safe-area-inset-top,0px) + 168px)}}
 .pk{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;transition:color .3s,text-decoration-color .3s}
 .pk:hover,.pk:focus-visible{color:var(--acc);text-decoration-color:currentColor}
+/* Expériences : journal façon « git log », un repère par ligne, le type bien visible (alternance pleine, stage en contour). */
+.jr{list-style:none;margin:10px 0 0;padding:0;max-width:880px}
+.je{position:relative;padding:0 0 clamp(30px,4.5vh,48px) 36px}
+.je::before{content:"*";position:absolute;left:0;top:.2em;font:700 18px/1 var(--mono);color:var(--acc)}
+.je::after{content:"";position:absolute;left:4px;top:1.7em;bottom:.5em;border-left:1px solid var(--line)}
+.je:last-child{padding-bottom:0}
+.je:last-child::after{display:none}
+.jh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.jt{display:inline-block;text-shadow:none;padding:3px 10px;font:700 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--acc);background:var(--acc);color:var(--on)}
+.jt.stage{background:transparent;color:var(--acc)}
+.jn{color:var(--acc)}
+.jn::before{content:"● ";font-size:9px;vertical-align:2px}
+.je h3{margin:12px 0 4px;font-size:clamp(24px,2.8vw,38px)}
+.je p{margin:0}
+.je .jx{margin-top:8px;max-width:60ch;color:var(--fg)}

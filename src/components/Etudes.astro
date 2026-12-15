@@ -1,13 +1,13 @@
 ---
-// Cursus (#formation) : carrousel de cartes. Contenu : un fichier par carte dans src/content/cursus/ (triées par nom de fichier).
+// Études (#formation) : carrousel de cartes. Contenu : un fichier par carte dans src/content/etudes/ (triées par nom de fichier).
 import { getCollection } from 'astro:content';
 import { dessin } from '../lib/dessin.js';
-const cartes = (await getCollection('cursus')).sort((a, b) => a.id.localeCompare(b.id));
+const cartes = (await getCollection('etudes')).sort((a, b) => a.id.localeCompare(b.id));
 const deux = (i) => String(i).padStart(2, '0');
 ---
-<!-- EDIT:formation — un fichier .md par carte dans src/content/cursus/ (copie un fichier pour en ajouter) : etiquette, titre, lieu, puis le dessin ASCII sous la ligne --- -->
+<!-- EDIT:formation — un fichier .md par carte dans src/content/etudes/ (copie un fichier pour en ajouter) : etiquette, titre, lieu, puis le dessin ASCII sous la ligne --- -->
 <section class="sx" id="formation">
-<div class="sh"><div><p class="m">[formation] carrousel</p><h2>Cursus</h2></div>
+<div class="sh"><div><p class="m">[formation] carrousel</p><h2>Études</h2></div>
 <div class="m cc"><span id="cn">01</span> / {deux(cartes.length)} <button id="cprev" aria-label="Précédent">←</button><button id="cnext" aria-label="Suivant">→</button></div></div>
 <div class="car" id="car">
 {cartes.map((c) => (

@@ -1,5 +1,6 @@
 /* Pellicule : le défilement vertical fait avancer le film ; glisser (souris, doigt, pavé tactile) reste possible et les deux restent synchronisés.
    Mouvement réduit ou écran trop bas : bande horizontale simple. */
+import { ScrollTrigger } from './gsap.js';
 (function(){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var sec=document.getElementById('photo'),fl=document.getElementById('film'),fr=[].slice.call(fl.children),n=fr.length,hd=document.querySelector('header'),mq=matchMedia('(min-height:560px)');if(!n)return;
@@ -18,7 +19,7 @@ if(k!==cur){cur=k;fr.forEach(function(e,j){e.classList.toggle('on',j===k)});num.
 /* film déplacé à la main : la page suit */
 fl.addEventListener('scroll',function(){if(!on||mx<=0||Math.abs(fl.scrollLeft-want)<3)return;want=fl.scrollLeft;var y=sec.getBoundingClientRect().top+scrollY-hh+want/mx*run;
 if(window.__lenis)__lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})},{passive:true});
-function mode(){on=mq.matches;sec.classList.toggle('reel',on);if(on){if(num.parentNode.parentNode!==tip){tip.textContent='';tip.appendChild(num.parentNode)}}else{tip.textContent=tip0;cur=-1}size();dispatchEvent(new Event('resize'));if(window.ScrollTrigger)ScrollTrigger.refresh()}
+function mode(){on=mq.matches;sec.classList.toggle('reel',on);if(on){if(num.parentNode.parentNode!==tip){tip.textContent='';tip.appendChild(num.parentNode)}}else{tip.textContent=tip0;cur=-1}size();dispatchEvent(new Event('resize'));ScrollTrigger.refresh()}
 sec.__off=function(){return 90-hd.offsetHeight};
 mq.addEventListener('change',mode);addEventListener('scroll',upd,{passive:true});addEventListener('resize',size);addEventListener('load',size);mode();
 })();

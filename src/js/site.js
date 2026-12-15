@@ -1,6 +1,7 @@
 /* Cœur du site : terrain ASCII (canvas #f), palette et thème, page trail 2D (route #trail), trace de l’accueil (#mt),
    paragraphe mot à mot, carrousel du cursus, glisser de la pellicule, aperçu des projets au survol, bande de montagnes, porte d’entrée.
    Ces parties partagent des variables (dirty, build, jump…) : elles restent dans le même fichier. */
+import { gsap, ScrollTrigger } from './gsap.js';
 (function(){
 var R=document.documentElement,cv=document.getElementById('f'),cx=cv.getContext('2d'),
 W,H,CW,CH,cols,rows,col={},px=-999,py=-999,lx=-999,ly=-999,dirty=1,last=0,
@@ -60,7 +61,7 @@ el.style.left=p.x/10+'%';el.style.top=p.y/6.25+'%';el.style.transform='translate
 mk.setAttribute('transform','translate('+p.x+' '+p.y+') rotate(45)');cp.push([a,el,mk])})}
 var smp={p:0};window.__smp=smp;
 function tick(){if(!ok)return;var r=trr.getBoundingClientRect(),raw=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
-if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gsap.to(smp,{p:raw,duration:.8,ease:'power3.out',overwrite:true,onUpdate:function(){drw(smp.p)}})}else drw(raw)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){gsap.to(smp,{p:raw,duration:.8,ease:'power3.out',overwrite:true,onUpdate:function(){drw(smp.p)}})}else drw(raw)}
 function drw(p){var pt=gp.getPointAtLength(L*p);
 gp.style.strokeDashoffset=1-p;ep.style.strokeDashoffset=1-p;hd.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
 cp.forEach(function(c){var on=p>=c[0];c[1].classList.toggle('on',on);c[2].classList.toggle('on',on)});
@@ -70,7 +71,7 @@ document.getElementById('ta').textContent=Math.round(th(pt.x,pt.y)*100);
 document.getElementById('ts').textContent=p<.01?'départ : défile pour avancer':p>.985?'arrivée':'en cours';if(window.__trail3d)window.__trail3d.update(p)}
 function route(){var tr=location.hash==='#trail';
 if(tr&&!inT){inT=true;sv={y:scrollY,h:(window.__lh!==undefined?window.__lh:lh),c:car.scrollLeft,f:fl.scrollLeft};cur=R.getAttribute('data-palette');R.setAttribute('data-palette','trail');home.hidden=true;cv.hidden=true;tv.hidden=false;pal.style.visibility='hidden';jump(0);if(!ok)init();tick()}
-else if(!tr&&inT){inT=false;R.setAttribute('data-palette',cur);tv.hidden=true;home.hidden=false;cv.hidden=false;pal.style.visibility='';cols_();dispatchEvent(new Event('resize')); /* terrain, trace et scènes se recalculent (utile si on est arrivé directement sur #trail) */if(window.ScrollTrigger)ScrollTrigger.refresh();var el=null;try{el=location.hash.length>1&&document.querySelector(location.hash)}catch(e){}
+else if(!tr&&inT){inT=false;R.setAttribute('data-palette',cur);tv.hidden=true;home.hidden=false;cv.hidden=false;pal.style.visibility='';cols_();dispatchEvent(new Event('resize')); /* terrain, trace et scènes se recalculent (utile si on est arrivé directement sur #trail) */ScrollTrigger.refresh();var el=null;try{el=location.hash.length>1&&document.querySelector(location.hash)}catch(e){}
 if(sv&&location.hash===sv.h){car.scrollLeft=sv.c;fl.scrollLeft=sv.f;jump(sv.y)}else if(el){jump(el.getBoundingClientRect().top+scrollY-70)}else{jump(0)}}lh=location.hash;window.__lh=undefined}
 var mt=document.getElementById('mt'),mp=document.getElementById('mp'),mgh=document.getElementById('mgh'),mh=document.getElementById('mh'),ML=0,tk=0,SG=[],TB=[],sc=-1,rv=document.getElementById('rv'),ws;
 rv.innerHTML=rv.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');ws=rv.querySelectorAll('.w');

@@ -1,5 +1,5 @@
 /* Relief 3D (Three.js) : page trail en plein écran et aperçu derrière le lien « Trail » de l’accueil. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+import * as THREE from 'three';
 const S=.01,K=1.7,SEG=300,RAD=6,H=document.documentElement,NS='http://www.w3.org/2000/svg';
 const th=(x,y)=>window.__th(x,y),css=n=>getComputedStyle(H).getPropertyValue(n).trim()||'#888';
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};

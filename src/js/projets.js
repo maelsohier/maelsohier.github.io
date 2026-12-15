@@ -1,5 +1,6 @@
 /* Projets en scène : la liste reste à l’écran pendant qu’on défile, le projet actif s’allume et son dessin ASCII se trace.
    Fonctionne avec n’importe quel nombre de <li class="rw">. Mouvement réduit ou écran trop bas : la liste simple reste en place. */
+import { ScrollTrigger } from './gsap.js';
 (function(){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var sec=document.getElementById('projets'),rows=[].slice.call(sec.querySelectorAll('.rw')),n=rows.length,mq=matchMedia('(min-width:761px) and (min-height:560px),(min-height:620px)');if(!n)return;
@@ -22,6 +23,6 @@ if(i!==cur){cur=i;rows.forEach(function(e,k){e.classList.toggle('on',k===i)});T[
 var s=art(A[i],Math.min(1,t/.55));if(s!==last){last=s;pre.textContent=s}}
 /* arrivée depuis le menu : la scène est fixée et le premier dessin tracé */
 sec.__off=function(){return on?90+sec.offsetHeight*.1:-70};
-function mode(){on=mq.matches;sec.classList.toggle('stg',on);upd();dispatchEvent(new Event('resize'));if(window.ScrollTrigger)ScrollTrigger.refresh()}
+function mode(){on=mq.matches;sec.classList.toggle('stg',on);upd();dispatchEvent(new Event('resize'));ScrollTrigger.refresh()}
 mq.addEventListener('change',mode);addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);mode();
 })();

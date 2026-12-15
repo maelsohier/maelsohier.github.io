@@ -1,7 +1,7 @@
 /* Animations GSAP + ScrollTrigger : entrée de l’accueil, apparitions au défilement, phrase du contact, vitesse de la bande de montagnes. */
+import { gsap, ScrollTrigger } from './gsap.js';
 (function(){
-if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-gsap.registerPlugin(ScrollTrigger);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var E='power3.out';
 /* accueil : entrée orchestrée + léger parallaxe du portrait */
 function heroIn(){

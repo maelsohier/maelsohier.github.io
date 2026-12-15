@@ -38,6 +38,7 @@ Vite 8.4.4 (outil de développement), GSAP 3.15.1 + ScrollTrigger (apparitions, 
 ## Pièges
 - Ne jamais enregistrer la page depuis un navigateur ou un hébergeur (Cloudflare injecte `cdn-cgi`, `rocket-loader`, `type="…-text/javascript"` qui **cassent le JS**). Éditer les sources (`index.html`, `src/`), jamais `dist/`.
 - Les fichiers de `src/js/` sont des modules : mode strict (toute variable doit être déclarée).
+- Lenis garde la hauteur de la page en mémoire : après un changement de hauteur brutal (accueil ↔ page trail), passer par `jump()` (qui appelle `__lenis.resize()`), sinon le défilement est bloqué à l'ancienne hauteur.
 - Le relief (`th()`) est compressé en douceur : ne pas réintroduire d'écrêtage, sinon les zones plates s'affichent en aplats gris.
 
 - Les scènes (`.stg` projets, `.reel` photo) allongent la page : tout ce qui se recalcule à chaque image doit rester léger. Après un changement de hauteur, émettre `resize`.

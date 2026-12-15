@@ -17,14 +17,14 @@ const bits = '01001000 01100101 01101100 01101100 01101111 00100000 01110111 011
 <p>Here is a short video where I explain, in a tutorial, what data transmission is.</p>
 <div class="yt" data-id={video}>
 <div class="yt-bits" aria-hidden="true"><span>{bits.repeat(4)}</span><span>{bits.repeat(4)}</span><span>{bits.repeat(4)}</span></div>
-<button type="button" class="yt-b" aria-label="Play the video (loads YouTube)"><span class="m">[ ▶ play ]</span><span class="m yt-n">loads from YouTube when you press play</span></button>
+<button type="button" class="yt-b" aria-label="Play the video (loads YouTube)"><span class="m">[ <i class="ic-play" aria-hidden="true"></i> play ]</span><span class="m yt-n">loads from YouTube when you press play</span></button>
 </div>
-<p class="m"><a class="lk" href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener">watch on YouTube ↗</a></p>
+<p class="m"><a class="lk" href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener">watch on YouTube <i class="ar" aria-hidden="true"></i></a></p>
 </div>
 <div class="gl-b">
 <p class="m">[resume] cv_en.pdf</p>
 <p>Want to know more about my technical skills and experiences? Feel free to download my resume.</p>
-{cv ? <a class="btn" href={cv} target="_blank" rel="noopener">Download my resume (PDF) ↗</a> : <p class="m">[ resume coming soon ]</p>}
+{cv ? <a class="btn" href={cv} target="_blank" rel="noopener">Download my resume (PDF) <i class="ar" aria-hidden="true"></i></a> : <p class="m">[ resume coming soon ]</p>}
 </div>
 </div>
 </section>

@@ -25,7 +25,7 @@ const externe = p.data.lien && /^https?:/.test(p.data.lien);
 <div class="prj-g">
 <div class="prj-t">
 <Content />
-{p.data.lien && <p class="prj-l"><a class="btn" href={p.data.lien} target="_blank" rel="noopener">{p.data.lienTexte}&nbsp;↗</a>{externe ? <span class="m">sur GitHub</span> : <span class="m">PDF</span>}</p>}
+{p.data.lien && <p class="prj-l"><a class="btn" href={p.data.lien} target="_blank" rel="noopener">{p.data.lienTexte}&nbsp;<i class="ar" aria-hidden="true"></i></a>{externe ? <span class="m">sur GitHub</span> : <span class="m">PDF</span>}</p>}
 </div>
 <figure class="prj-d" aria-hidden="true"><div class="m"><b>[ {p.data.fichier} ]</b><span>{p.data.code}</span></div><pre>{dessin(p)}</pre><div class="m"><span>{p.data.tags}</span><span>{deux(i + 1)} / {deux(n)}</span></div></figure>
 </div>

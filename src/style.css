@@ -244,8 +244,8 @@ header{background:color-mix(in srgb,var(--bg) 95%,transparent)}
 .cl{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;text-shadow:none}
 .cl a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 13px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:12px var(--mono);text-decoration:none;transition:border-color .3s,background-color .3s,color .3s}
 .cl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cl a[target]::after{content:"↗";color:var(--mut);transition:color .3s}
-.cl a[href]:hover,.cl a[href]:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--on)}.cl a[href]:hover::after{color:var(--on)}
+.cl a[target]::after{content:"";width:.85em;height:.85em;background:var(--mut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;transition:background-color .3s}
+.cl a[href]:hover,.cl a[href]:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--on)}.cl a[href]:hover::after{background:var(--on)}
 .cl a:not([href]){color:var(--mut);cursor:help}
 /* ===== Immersif (déc. 2026) ===== */
 /* A. sombre par défaut : barres de défilement et contrôles du navigateur suivent le thème */
@@ -366,3 +366,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;back
 @keyframes wipc{50%{opacity:0}}
 @media (max-width:760px){nav.m{font-size:0}.brand{flex-direction:column;align-items:flex-start}.wip{font-size:10px;padding:1px 6px}}
 @media (prefers-reduced-motion:reduce){.wip i{animation:none}}
+/* Icônes dessinées (jamais d'émoji : certains téléphones affichent ↗ et ▶ en émoji). Elles prennent la couleur du texte. */
+.ar,.ic-play{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;font-style:normal}
+.tgb .ar{width:.62em;height:.62em;vertical-align:.02em;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='square'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E")}
+.ic-play{width:.8em;height:.8em;vertical-align:-.08em;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E")}

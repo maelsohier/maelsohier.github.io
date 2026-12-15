@@ -1,25 +1,16 @@
 ---
-// Projets (#projets) : liste index mise en scène.
+// Projets (#projets) : liste index mise en scène. Contenu : un fichier par projet dans src/content/projets/.
+import { getCollection } from 'astro:content';
+import { dessin } from '../lib/dessin.js';
+const projets = (await getCollection('projets')).sort((a, b) => a.data.code.localeCompare(b.data.code));
+const n = projets.length, s = n > 1 ? 's' : '';
+const fictifs = n > 0 && projets.every((p) => p.data.fictif);
 ---
-<!-- EDIT:projets — une <li class="rw"> par projet : code, titre, description, tags, fichier, et le dessin ASCII dans <pre class="g"> (copie une <li> pour en ajouter) -->
+<!-- EDIT:projets — un fichier .md par projet dans src/content/projets/ (copie un fichier pour en ajouter) : code, titre, description, tags, fichier, puis le dessin ASCII sous la ligne --- -->
 <section class="sx" id="projets">
-<p class="m">[projet] index · 3 projets fictifs pour la maquette</p>
+<p class="m">[projet] index · {n} projet{s}{fictifs ? ` fictif${s} pour la maquette` : ''}</p>
 <ul class="ix">
-<li class="rw"><span class="m">A001</span><div><h2>Signal</h2><p class="mut">Un terrain de jeu où le son devient une forme à manipuler.</p></div><span class="m">son / web créatif</span><span class="m">signal.wav</span><pre class="g">  .  ~  .  ~  .
-   /\   /\/\  /\
-~~/  \_/    \/  \~~
-    \  /  \  /
-     \/    \/</pre></li>
-<li class="rw"><span class="m">A002</span><div><h2>Trame</h2><p class="mut">Un système de composants pour composer des interfaces modulaires.</p></div><span class="m">design system / ui</span><span class="m">trame.obj</span><pre class="g">  +----------+
- /          /|
-+----------+ |
-| +--+--+  | +
-| +--+--+  |/
-+----------+</pre></li>
-<li class="rw"><span class="m">A003</span><div><h2>Index</h2><p class="mut">Une bibliothèque de références web à explorer et à filtrer.</p></div><span class="m">archive / web app</span><span class="m">index.log</span><pre class="g">&gt; index --sort=recent
-+-----------------+
-| 01 [#########]  |
-| 02 [######    ]  |
-| 03 [###       ]  |
-+-----------------+</pre></li>
+{projets.map((p) => (
+<li class="rw"><span class="m">{p.data.code}</span><div><h2>{p.data.titre}</h2><p class="mut">{p.data.description}</p></div><span class="m">{p.data.tags}</span><span class="m">{p.data.fichier}</span><pre class="g">{dessin(p)}</pre></li>
+))}
 </ul></section>

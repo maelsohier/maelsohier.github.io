@@ -1,21 +1,16 @@
 ---
-// Cursus (#formation) : carrousel de cartes.
+// Cursus (#formation) : carrousel de cartes. Contenu : un fichier par carte dans src/content/cursus/ (triées par nom de fichier).
+import { getCollection } from 'astro:content';
+import { dessin } from '../lib/dessin.js';
+const cartes = (await getCollection('cursus')).sort((a, b) => a.id.localeCompare(b.id));
+const deux = (i) => String(i).padStart(2, '0');
 ---
-<!-- EDIT:formation — 3 cartes <article class="cd"> : remplace les "[formation]" et "à venir" (copie une carte pour en ajouter) -->
+<!-- EDIT:formation — un fichier .md par carte dans src/content/cursus/ (copie un fichier pour en ajouter) : etiquette, titre, lieu, puis le dessin ASCII sous la ligne --- -->
 <section class="sx" id="formation">
 <div class="sh"><div><p class="m">[formation] carrousel</p><h2>Cursus</h2></div>
-<div class="m cc"><span id="cn">01</span> / 03 <button id="cprev" aria-label="Précédent">←</button><button id="cnext" aria-label="Suivant">→</button></div></div>
+<div class="m cc"><span id="cn">01</span> / {deux(cartes.length)} <button id="cprev" aria-label="Précédent">←</button><button id="cnext" aria-label="Suivant">→</button></div></div>
 <div class="car" id="car">
-<article class="cd"><p class="m">[formation] 01</p><div><h3>Ingénieur Électronique et Technologies Numériques</h3><p class="mut">Polytech Nantes · 2026 - 2029</p></div><pre>      +--
-   +--+
----+</pre></article>
-<article class="cd"><p class="m">[formation] 02</p><div><h3>BUT Réseaux & Télécoms</h3><p class="mut">IUT de Lannion · 2023 - 2026</p></div><pre>         +--
-      +--+
-   +--+
----+</pre></article>
-<article class="cd"><p class="m">[alternance]</p><div><h3>Entreprise à venir</h3><p class="mut">Missions à venir</p></div><pre>            |&gt;
-         +--+
-      +--+
-   +--+
----+</pre></article>
+{cartes.map((c) => (
+<article class="cd"><p class="m">{c.data.etiquette}</p><div><h3>{c.data.titre}</h3><p class="mut">{c.data.lieu}</p></div><pre>{dessin(c)}</pre></article>
+))}
 </div></section>

@@ -1,0 +1,34 @@
+# Pellicule photo, dans l'ordre d'affichage.
+# fichier : nom de l'image dans public/photos/ (si elle manque, un cadre l'explique sur la page).
+# ratio   : largeur/hauteur de l'image (3/2 paysage, 4/5 portrait, 1/1 carré…).
+# legende : texte sous la photo ; titre : texte lu par les lecteurs d'écran (alt).
+- id: "1.1"
+  fichier: 01.jpg
+  ratio: 3/2
+  titre: titre à compléter
+  legende: Titre · lieu · année
+- id: "1.2"
+  fichier: 02.jpg
+  ratio: 4/3
+  titre: titre à compléter
+  legende: Titre · lieu · année
+- id: "1.3"
+  fichier: 03.jpg
+  ratio: 1/1
+  titre: titre à compléter
+  legende: Titre · lieu · année
+- id: "1.4"
+  fichier: 04.jpg
+  ratio: 3/2
+  titre: titre à compléter
+  legende: Titre · lieu · année
+- id: "1.5"
+  fichier: 05.jpg
+  ratio: 4/5
+  titre: titre à compléter
+  legende: Titre · lieu · année
+- id: "1.6"
+  fichier: 06.jpg
+  ratio: 3/2
+  titre: titre à compléter
+  legende: Titre · lieu · année

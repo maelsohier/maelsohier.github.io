@@ -1,0 +1,11 @@
+# Réseaux et e-mail de la section contact.
+# Laisse url vide ("") tant que le lien n'existe pas : le bouton reste grisé.
+# Exemples : url: "https://www.linkedin.com/in/ton-profil"   ·   pour l'e-mail : url: "ton@adresse.fr"
+linkedin:
+  url: ""
+instagram:
+  url: ""
+github:
+  url: ""
+email:
+  url: ""

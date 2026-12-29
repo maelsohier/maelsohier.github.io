@@ -1,4 +1,4 @@
-/* Animations GSAP + ScrollTrigger : entrée de l’accueil, apparitions au défilement, phrase du contact, vitesse de la bande de montagnes. */
+/* Animations GSAP + ScrollTrigger : entrée de l’accueil, apparitions au défilement, phrase du contact. */
 import { gsap, ScrollTrigger } from './gsap.js';
 (function(){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -26,10 +26,5 @@ h.innerHTML=L.map(function(l){return '<span class="cln"><span>'+l.join(' ')+'</s
 gsap.timeline().set(h,{autoAlpha:1}).to('#contact>p',{opacity:1,duration:.6},0)
 .from(h.querySelectorAll('.cln>span'),{yPercent:112,duration:1.25,ease:'power4.out',stagger:.16,onComplete:function(){h.textContent=txt;gsap.set(h,{clearProps:'all'})}},.1)
 .to(ic,{opacity:1,y:0,duration:.8,ease:E,stagger:.08,clearProps:'all'},.85)}})})();
-/* bande de montagnes : la vitesse suit celle du défilement */
-var mq=document.querySelector('.mq');
-if(mq){mq.style.animation='none';var mt=gsap.to(mq,{xPercent:-50,duration:70,ease:'none',repeat:-1});
-ScrollTrigger.create({start:0,end:'max',onUpdate:function(self){var t=1+Math.min(8,Math.abs(self.getVelocity())/300);
-gsap.to(mt,{timeScale:t,duration:.25,overwrite:true,onComplete:function(){gsap.to(mt,{timeScale:1,duration:1.2})}})}})}
 addEventListener('load',function(){ScrollTrigger.refresh()});
 })();

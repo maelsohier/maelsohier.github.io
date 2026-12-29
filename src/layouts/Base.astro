@@ -9,18 +9,17 @@ const { titre = 'Maël Sohier — Portfolio', lang = 'fr', accueil = true, descr
 <head>
 <!--
   PORTFOLIO MAËL SOHIER — projet Astro : « npm install » une fois, puis « npm run dev » (aperçu) et « npm run build » (site final dans dist/).
-  1. Jetons de couleur : 3 palettes × clair/sombre (data-palette / data-theme sur <html>) + palette « trail » verte.
+  1. Jetons de couleur : 3 palettes × clair/sombre (data-palette / data-theme sur <html>).
   2. Terrain ASCII : <canvas id="f"> (courbes de niveau, creusé autour des éléments .q).
-  3. Trace de la page principale : <svg id="mt">, calculée depuis la position des blocs .b (escalier) et dessinée au défilement.
-  4. Page trail : vue #trailv affichée sur l’URL #trail ; la trace (#gp) et le profil (#ep) suivent le défilement.
+  3. Trace de la page principale : <svg id="mt">, tirée au hasard, dessinée au défilement, un point par partie ; en réduit dans <nav id="tn">.
   PHOTOS : dépose 01.jpg, 02.jpg… dans public/photos/ (voir la section #photo).
   Cherche « EDIT: » dans ce fichier pour retrouver chaque endroit à remplir.
-  À COMPLÉTER : formation, alternance, textes des projets, description trail, adresse e-mail, vraie trace GPS (path #gp).
+  À COMPLÉTER : formation, alternance, textes des projets, photos.
 -->
 <meta charset="utf-8">
 <title>{titre}</title>
 {description && <meta name="description" content={description}>}
-<meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Le trail s’ouvre sur une page à part, en vert, où une trace se dessine au fil du défilement. Trois palettes, clair et sombre. Maquette provisoire.">
+<meta name="claude:search" content="Aperçu d’un portfolio personnel en ASCII : terrain de courbes de niveau en caractères qui se creuse autour des textes, portrait ASCII, textes en escalier. Une trace se dessine au fil du défilement et marque chaque partie. Trois palettes, clair et sombre. Maquette provisoire.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script is:inline>(function(){var h=document.documentElement;h.classList.add("js");var g=null;try{g=sessionStorage.getItem("ms-gate")}catch(e){}if(!g&&h.getAttribute("data-page")==="accueil")h.classList.add("gating");
 /* thème et palette mémorisés appliqués avant le premier affichage (pas de flash) ; sombre par défaut */

@@ -1,0 +1,9 @@
+---
+// Parcours (#tn) : la trace en réduit, fixée au bord droit. Elle montre où on en est, et chaque point mène à sa partie.
+// Même ordre que l'accueil ; les points de la grande trace (site.js) reprennent cette liste.
+const parties = [['accueil', 'accueil'], ['formation', 'études'], ['experiences', 'expériences'], ['projets', 'projets'], ['photo', 'photo'], ['apropos', 'à propos'], ['english', 'english'], ['contact', 'contact']];
+---
+<nav id="tn" aria-label="Parcours du portfolio">
+<svg aria-hidden="true"><path class="tn-r"/></svg><svg class="tn-f" aria-hidden="true"><path class="tn-p"/></svg>
+{parties.map(([id, nom]) => <a href={`#${id}`} data-nom={nom} aria-label={nom}><i aria-hidden="true"></i><span aria-hidden="true">{nom}</span></a>)}
+</nav>

@@ -10,6 +10,7 @@
   poste: Expert Solutions Réseaux & Télécoms
   entreprise: Orange Business
   lieu: Lannion
+  description: "Solutions SD-WAN et Business VPN (BVPN) pour les entreprises : analyse des besoins avec les équipes techniques et les clients, livraison dans les délais."
   en_cours: true
 - id: 02-acces-reseaux-informatiques
   type: alternance

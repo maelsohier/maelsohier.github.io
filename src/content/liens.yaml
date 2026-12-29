@@ -9,7 +9,7 @@ instagram:
 github:
   url: "https://github.com/maelsohier"
 cv_fr:
-  url: ""   # dépose le PDF dans public/documents/ puis écris "/documents/nom-du-fichier.pdf"
+  url: "/documents/CV_Mael_SOHIER_FR.pdf"
 cv_en:
   url: "/documents/CV_Mael_SOHIER_EN_v6.pdf"
 email:
